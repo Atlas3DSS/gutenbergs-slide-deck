@@ -1,0 +1,15 @@
+{
+  "study_id": "PVFT-FOUR-SPLIT-FUZZ-HORIZON-01",
+  "date_utc": "2026-12-20",
+  "origin_prior": "Owner ethnographic note [n2591] (2026-12-20 11:10 PST): hypothesis that any given linguistic subspace can be fractionalized at most 4 times (d <= 4, <= 16 cells) before hitting informational noise ('the fuzz'), that individual human variational flat maps live right at the fuzz boundary, and that personal-subspace calibration avoids flat 'Vulcan' register collapse.",
+  "model": "Qwen3.5-4B (frozen FP16, Tesla V100-PCIE-32GB, torch.backends.cudnn.enabled=False for SM70)",
+  "corpus": "27 strictly pre-1925 US Public Domain voices across 8 world regions (strict 60/40 disjoint fit/eval split, 10 shared experiential anchor words: joy, sorrow, fear, truth, time, pain, mind, light, love, nature)",
+  "fractionalization_depths": [0, 1, 2, 3, 4, 5, 6, 7],
+  "kill_gates": {
+    "FS1_four_split_heldout_mse_horizon": "On pooled 27-human anchor-word hidden states (recursive deterministic PCA-bisection fitted strictly on FIT, evaluated on disjoint EVAL), the empirical optimal split depth d* (minimum held-out MSE or last depth whose marginal gain exceeds the 95th-percentile 200-permutation fuzz floor) satisfies 1 <= d* <= 4, AND depths d >= 5 fail to beat d* above the permutation fuzz floor.",
+    "FS2_human_variational_flat_map_lives_at_fuzz_boundary": "Held-out NMI(Human; Leaf_d) peaks in d in {3, 4, 5} (strictly beating d=1,2 under-splits and d=7 over-splits), AND per-human residual flat maps anchored at the d* fuzz boundary strictly beat BOTH d=0 global mean AND d=7 over-split leaves on held-out MSE.",
+    "FS3_per_word_subspace_fractionalization_universality": "Testing each of the 10 experiential word subspaces independently across depths d in {0..6}, the median per-word fuzz horizon d_word* lies in [1, 4] AND >= 8/10 individual word subspaces hit their held-out fuzz ceiling at d_word* <= 4.",
+    "FS4_anti_vulcan_voice_preservation_vs_flat_rewrite": "On 12 cross-continental voices (regularized r=2 INT4 o_proj Bullion slides, lr=1.0e-3, 20 steps, weight_decay=0.05), personalized slides strictly improve held-out NLL over frozen base on >= 10/12 voices, beat the Vulcan-averaged mean slide on 12/12 voices, and achieve >= 11/12 diagonal dominance."
+  },
+  "certifies_zero_unknowns": false
+}

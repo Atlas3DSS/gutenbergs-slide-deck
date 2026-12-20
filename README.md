@@ -46,6 +46,14 @@ Frozen pre-registration ([PREREG_GUTENBERGS_SLIDE_DECK_27GLOBAL_01.json](evidenc
 
 *Honest overfitting nogood:* Under unregularized 36-step `lr=2.5e-3` AdamW at `r=2`, `6/12` longer-form voices improved held-out NLL directly (Confucius `-0.2884` vs `+0.3318` off-diag, Gibran `-0.1697` vs `+0.2362`, Aquinas `-0.0254`, Queen Liliuokalani `-0.0213`, Augustine `-0.0194`, Rizal `-0.0156`), while `6/12` shorter-block voices slightly overshot base NLL (`+0.016` to `+0.111`) even while remaining the `#1` diagonal winner across all 12 continents. Per-author early stopping or lower learning rate is required for short corpora.
 
+### Follow-Up Regularized Anti-Vulcan & `<= 4` Fuzz-Horizon Audit (`PVFT-FOUR-SPLIT-FUZZ-HORIZON-01`)
+
+Frozen pre-registration ([PREREG_FOUR_SPLIT_FUZZ_HORIZON_01.json](evidence/PREREG_FOUR_SPLIT_FUZZ_HORIZON_01.json), `prereg_sha256=e21f71c2d87b`, Tesla V100-PCIE-32GB, `Qwen3.5-4B` FP16, `407.01s`, receipt `att-4dafad4d`, full vault in [pvft_four_split_fuzz_horizon_01_results.json](evidence/pvft_four_split_fuzz_horizon_01_results.json)):
+
+- **`FS3` Per-Word Subspace Fractionalization Horizon (`PASS`):** Recursive deterministic PCA-bisection (`d = 0..6`) tested independently inside each of the 10 shared experiential word subspaces hit the 95th-percentile 200-permutation fuzz wall at **`d <= 4` on `10/10` (`100%`) words** (`median = 3.0`, `max = 4`: `joy=1, sorrow=2, fear=4, truth=3, time=3, pain=2, mind=3, light=3, love=3, nature=3`; `0/10` survived `d >= 5`, and `sorrow`/`time` degraded worse than `d=0` at `d=6`).
+- **`FS4` Anti-Vulcan Regularized 12x12 Bullion Slides (`PASS`, Triple `12/12` Sweep):** Fixing the unregularized 36-step overfit with `20`-step `lr=1.0e-3`, `weight_decay=0.05` `r=2` INT4 slides (`92.03 KB`) achieved **`12/12` wins over frozen base** (`mean_own_nll_gain = +0.14962` nats), **`12/12` wins over the averaged flat slide** (`+0.14962` vs `+0.09093`), and **`12/12` diagonal wins** (`21.7x` stronger own-voice gain than `+0.00690` mean off-diagonal transfer).
+- **`FS1`/`FS2` Honest Scaling Law (`FLOP` on pooled `<=4` cap):** Pooling all 10 words (`log2(10) = 3.32` bits of coarse word identity) shifted the pooled fuzz wall to `d=6` (`d=7` failed `ok=False`), matching additive scaling `log2(M) + d_subspace`; human flat maps anchored at `d*` beat both `d=0` and `d=7` (`0.75254` vs `0.96240 / 0.75312`), while pooled NMI rose to `d=7` (`0.3282`).
+
 ## Engineering Specification & Reproducibility
 
 ### Target System & Hardware
