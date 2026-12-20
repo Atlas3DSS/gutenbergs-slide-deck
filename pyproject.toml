@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "gutenbergs-slide-deck"
+version = "0.1.0"
+description = "Atomic multi-prior Bullion flat-map slide deck, TLPQ knee dials, and Monkey Graph walker for pre-1925 public-domain corpora."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { file = "LICENSE" }
+authors = [{ name = "Atlas 3D Support Solutions" }]
+dependencies = []
+
+[project.optional-dependencies]
+gpu = ["numpy>=1.26", "torch>=2.4", "transformers>=4.46"]
+
+[project.scripts]
+gutenbergs-slide-deck = "gutenbergs_slide_deck.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["gutenbergs_slide_deck*"]

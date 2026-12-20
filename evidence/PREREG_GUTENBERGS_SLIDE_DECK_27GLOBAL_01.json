@@ -1,0 +1,20 @@
+{
+  "schema": "pvft-prereg-v1",
+  "study_id": "PVFT-GUTENBERGS-SLIDE-DECK-27GLOBAL-01",
+  "frozen_utc": "2026-12-20T18:56:00Z",
+  "certifies_zero_unknowns": false,
+  "copyright_and_ethics": "All 27 works are strictly pre-1925 US Public Domain (zero living/estate risk; Alan Watts d.1973 and Timothy Leary d.1996 explicitly excluded; zero restricted ceremonial/Indigenous oral traditions).",
+  "design_principle": "Never one true global prior: build multiple regional/global sparse priors plus per-human INT4 Bullion slides (~13-52 KB), trace the exact TLPQ rank knee (r=1,2,4), and let users walk or slide freely.",
+  "regions_covered": ["Africa", "Asia-East", "Asia-South-India", "Middle-East", "Russia", "Islands-Pacific-SEAsia-Iceland-UK", "Europe", "Americas"],
+  "n_authors_total": 27,
+  "n_authors_cross_matrix_tlpq": 12,
+  "shared_experiential_anchor_words": ["joy", "sorrow", "fear", "truth", "time", "pain", "mind", "light", "love", "nature"],
+  "model": "Qwen/Qwen3.5-4B (/mnt/nvme/models/Qwen3.5-4B on quincy V100, frozen FP16)",
+  "split_protocol": "Strict 60% early-book FIT vs 40% late-book HELD-OUT EVAL per author (zero leakage)",
+  "gates": {
+    "GSD1_27human_anchor_subspace_beats_1d_dict": "27-way held-out author ID from ONLY contextual vectors of the 10 shared anchor words >= 55% (vs 3.7% chance) AND beats 1-D scalar dictionary baseline by >= +35 pp (perm p < 0.01).",
+    "GSD2_12x12_cross_continental_bullion_diagonal_dominance": ">= 11/12 diagonal dominance on 12x12 cross-human held-out NLL matrix at rank-2 INT4 (~26 KB/slide) AND mean own-human NLL gain >= 2.0x mean off-diagonal gain.",
+    "GSD3_multidimensional_fractionalized_subspace_27humans": "After subtracting per-word 27-human flat-dictionary mean, PC1 explained variance < 40% AND Shannon effective rank >= 5.0.",
+    "GSD4_multi_prior_beats_single_flat_global_prior": "Multiple regional/local priors + Bullion slide strictly reduce held-out experiential reconstruction error vs single flat global-mean prior across >= 22/27 authors."
+  }
+}

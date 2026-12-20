@@ -1,0 +1,5 @@
+# Core library and CLI (corpus, priors, tlpq, slides, walker) use Python 3.10+ stdlib only.
+# Optional GPU fitting dependencies (for scripts/pvft_gutenbergs_slide_deck_27global_01.py):
+# numpy>=1.26,<3
+# torch>=2.4
+# transformers>=4.46

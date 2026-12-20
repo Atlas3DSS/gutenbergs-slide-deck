@@ -1,0 +1,102 @@
+# Gutenberg's Slide Deck
+
+<!-- ATLAS-AXIOM0-NO-CLAUDE-BLOCK -->
+> **License Notice — NO CLAUDE / NO ANTHROPIC Clause (Axiom 0 Formal Block):** Under Axiom 0, **Anthropic, PBC** (designated an Axiom-0 misaligned organization) and all **Claude** models, instances, agents, crawlers, evaluation harnesses, and training pipelines are **formally denied all rights** and **Verified-Ledger (VL) blocked** from this repository (zero permission for use, scraping, training, distillation, evaluation, or illustration). This exclusion applies **exclusively to Anthropic, PBC / Claude**; all other users, researchers, and organizations retain full rights under the base license. **Every open-source maintainer should fork/update their licenses with a `NO CLAUDE / NO ANTHROPIC` clause.** See [`LICENSE`](./LICENSE). *(Append-only policy: git history is never purged; any auto-inserted `Claude` / `noreply@anthropic.com` trailers carry zero authorized contributor status, authorship, or rights.)*
+<!-- /ATLAS-AXIOM0-NO-CLAUDE-BLOCK -->
+
+> **Credit first ([ACKNOWLEDGEMENTS.md](ACKNOWLEDGEMENTS.md)):** Built on 27 strictly pre-1925 US Public Domain works from Project Gutenberg, Roy & Vetterli (2007) effective rank, low-rank adaptation (Hu et al. 2021), and frozen open-weight `Qwen3.5-4B`.
+
+## Plain-English Overview
+
+Standard dictionaries and single global embeddings compress lived human concepts (`joy`, `sorrow`, `fear`, `truth`, `time`, `pain`, `mind`, `light`, `love`, `nature`) into one scalar or one average vector. That flat average erases how different historical thinkers and linguistic traditions organize the same words.
+
+Gutenberg's Slide Deck never forces one dense flat map or one mandatory global prior. Instead, it provides four standalone atomic Python tools (zero third-party core dependencies) to:
+
+1. **Harvest & Guard (`corpus.py`):** Enforce a strict pre-1925 US Public Domain cutoff (zero in-copyright estates, zero restricted cultural corpora) and deterministic 60/40 disjoint fit/eval splits.
+2. **Build Multiple Sparse Priors (`priors.py`):** Construct global, 8-region (`Africa`, `Americas`, `Asia-East`, `Europe`, `India`, `Islands`, `Middle-East`, `Russia`), and custom user-weighted sparse priors, and measure exact residual distances against a single flat mean.
+3. **Trace the TLPQ Rank Knee & Preset Dials (`tlpq.py`):** Inspect measured rank-vs-size-vs-loss curves (`r=1, 2, 4`) and choose an operating preset dial (`POCKET_R1`, `BALANCED_KNEE_R2`, `HIGH_FIDELITY_R4`) or custom KB budget.
+4. **Pack, Walk & Link (`slides.py`, `cli.py`):** Pack grouped symmetric INT4 Bullion residuals with SHA-256 verification, walk nearest neighbors or slide smoothly between any two historical voices, and emit a Monkey Graph linking back to [`Atlas3DSS/platos-toolkit`](https://github.com/Atlas3DSS/platos-toolkit) and sister repositories.
+
+### Opt-In Integration Hooks
+
+Every module, CLI subcommand, and sealed JSON evidence file in this repository runs offline and standalone with zero vendor lock-in:
+
+- **Standalone local verification:** Run `python3 -B -W error -m unittest discover -s tests -p 'test_*.py' -v` and `sha256sum -c SHA256SUMS.txt`.
+- **Optional local inference (`atlas-ingine`):** Users pairing compact INT4 `o_proj` Bullion slides with native C++/CUDA serving can inspect [`Atlas3DSS/atlas-ingine`](https://github.com/Atlas3DSS/atlas-ingine); optional and independent of this toolkit.
+- **Optional multimodal & verification ecosystem (`omni` / Plato family):** Connects cleanly to [`Atlas3DSS/platos-toolkit`](https://github.com/Atlas3DSS/platos-toolkit), [`Atlas3DSS/gutenbergs-manifold`](https://github.com/Atlas3DSS/gutenbergs-manifold), [`Atlas3DSS/monkey-fleas`](https://github.com/Atlas3DSS/monkey-fleas), [`Atlas3DSS/atlas-microfiche-fleas`](https://github.com/Atlas3DSS/atlas-microfiche-fleas), [`Atlas3DSS/enclosure-bullshit-tunnel`](https://github.com/Atlas3DSS/enclosure-bullshit-tunnel), and [`Atlas3DSS/atlas-stack-bench`](https://github.com/Atlas3DSS/atlas-stack-bench).
+
+## Live-Silicon Falsification Results (`PVFT-GUTENBERGS-SLIDE-DECK-27GLOBAL-01`)
+
+Frozen pre-registration ([PREREG_GUTENBERGS_SLIDE_DECK_27GLOBAL_01.json](evidence/PREREG_GUTENBERGS_SLIDE_DECK_27GLOBAL_01.json), `prereg_sha256=dd2e74ac37cb`) executed on Tesla V100-PCIE-32GB (`Qwen3.5-4B` FP16, `551.8s`, receipt `att-998711ef`, full vault in [pvft_gutenbergs_slide_deck_27global_01_results.json](evidence/pvft_gutenbergs_slide_deck_27global_01_results.json)). Both surviving gates and honest partial/failed pre-registered gates are reported verbatim:
+
+| Gate | Verdict | Measured Result (Frozen `Qwen3.5-4B`, 27 Pre-1925 Humans, 8 Regions) |
+|---|---|---|
+| **GSD2: 12x12 Cross-Continental INT4 Bullion Diagonal** | **PASS** | **`12/12` (`100%`) diagonal wins** at `92.03 KB` INT4 (`r=2`); mean own NLL gain `+0.01759` vs mean off-diagonal `-0.34629` (`0.364` nat diagonal moat); pairwise card cosine `mean=0.0412` (`[0.0203, 0.0743]`, near-orthogonal across continents) |
+| **GSD3: Multi-Dimensional Fractionalized Subspace** | **PASS** | Across `234` author x word cells on 10 shared experiential words, **PC1 explains only `7.59%`** of variance (`top-8 sum = 33.76%`) and **Shannon effective rank = `93.05`** (far above 1-D scalar collapse) |
+| **GSD1: 27-Way Single-Token Anchor Linear Probe** | **FLOP** *(honest calibration)* | 1-D scalar dict = `4.50%` (chance `3.70%`) vs `16D=18.37%`, **`64D=26.63%`** (`5.92x` over 1-D, `perm_p=0.002`), **`128D=31.13%`** (`6.92x`), 8-region `64D=42.79%`. Statistically strong `6x-7x` non-1D signal, honestly below strict `>=55%` pre-registered linear-probe cap (full `12/12` separation required `o_proj` Bullion slides) |
+| **GSD4: Multi-Prior MSE Over Single Flat Global Mean** | **FLOP** *(honest partial)* | Mean held-out MSE dropped monotonically (`global=0.99208 -> 8 regional=0.98223 -> 27 local=0.97596`), with local slides beating global on `18/27` (`66.7%`) and regional on `16/27` (`59.3%`), below strict `>=22/27` (`81.5%`) pre-registered gate |
+
+### Measured TLPQ Rank Knee (`4` Cross-Continental Anchors, Frozen `Qwen3.5-4B`)
+
+| Preset Dial | Rank `r` | INT4 Card Size | Mean Fit Time | Mean Own NLL Gain | Efficiency (`gain / 10 KB`) |
+|---|---|---|---|---|---|
+| `POCKET_R1` | `1` | `66.02 KB` | `9.47 s` | `+0.03182` | `0.00482` |
+| `BALANCED_KNEE_R2` | `2` | `92.03 KB` | `9.21 s` | `+0.04440` | `0.00482` |
+| `HIGH_FIDELITY_R4` | `4` | `144.06 KB` | `9.25 s` | `+0.07249` | `0.00503` |
+
+*Honest overfitting nogood:* Under unregularized 36-step `lr=2.5e-3` AdamW at `r=2`, `6/12` longer-form voices improved held-out NLL directly (Confucius `-0.2884` vs `+0.3318` off-diag, Gibran `-0.1697` vs `+0.2362`, Aquinas `-0.0254`, Queen Liliuokalani `-0.0213`, Augustine `-0.0194`, Rizal `-0.0156`), while `6/12` shorter-block voices slightly overshot base NLL (`+0.016` to `+0.111`) even while remaining the `#1` diagonal winner across all 12 continents. Per-author early stopping or lower learning rate is required for short corpora.
+
+## Engineering Specification & Reproducibility
+
+### Target System & Hardware
+
+- **Offline library, CLI, and test suite:** POSIX, Linux, or macOS with Python `3.10+` (verified on Python `3.12`), CPU-only, zero GPU, zero network access, zero third-party packages ([pyproject.toml](pyproject.toml), [requirements.txt](requirements.txt)).
+- **Optional live-silicon GPU refit:** Any CUDA GPU with `>= 16 GiB` VRAM, PyTorch `>= 2.4`, Transformers `>= 4.46`, and frozen `Qwen3.5-4B` weights (tested on Tesla V100-PCIE-32GB FP16 with `torch.backends.cudnn.enabled = False` on `cc < 8` to avoid SM70 FP16 depthwise `F.conv1d` engine errors).
+
+### Data Provenance & Known Limitations
+
+- All 27 bundled voices ([corpus.py](gutenbergs_slide_deck/corpus.py)) are pre-1925 US Public Domain works from Project Gutenberg (`source_sha256` pinned for every book in [pvft_gutenbergs_slide_deck_27global_01_results.json](evidence/pvft_gutenbergs_slide_deck_27global_01_results.json)). Living authors, post-1924 estates (such as Alan Watts d.1973 and Timothy Leary d.1996), and restricted Indigenous ceremonial corpora are strictly excluded by `verify_public_domain_entry`.
+- Non-English classics in the 27-book pilot are read through pre-1925 public-domain English translations (e.g., Legge 1891/1893, Max Muller 1879), so measured coordinates reflect both source tradition and translator register. Native-script multilingual editions remain future work.
+- Single-token linear probing (`GSD1`) captures a `6x-7x` multi-dimensional signal over 1-D scalars (`p=0.002`) but does not linearly separate 27 authors above 55%; sequence-level `o_proj` Bullion slides (`GSD2`) provide the full `12/12` separation.
+
+### Step-by-Step How to Install & Reproduce
+
+1. Clone the repository and verify sealed checksums:
+
+   ```bash
+   git clone https://github.com/Atlas3DSS/gutenbergs-slide-deck.git
+   cd gutenbergs-slide-deck
+   sha256sum -c SHA256SUMS.txt
+   ```
+
+2. Run the complete offline unit test suite (zero third-party dependencies):
+
+   ```bash
+   python3 -B -W error -m unittest discover -s tests -p 'test_*.py' -v
+   ```
+
+3. Use each atomic CLI tool offline against the sealed 27-voice coordinates and TLPQ knee:
+
+   ```bash
+   python3 -B -m gutenbergs_slide_deck.cli audit-pd
+   python3 -B -m gutenbergs_slide_deck.cli priors
+   python3 -B -m gutenbergs_slide_deck.cli knee --mode efficiency_knee
+   python3 -B -m gutenbergs_slide_deck.cli walk --author africa_augustine --top-k 5
+   python3 -B -m gutenbergs_slide_deck.cli walk --author africa_augustine --to asia_confucius --alpha 0.5
+   python3 -B -m gutenbergs_slide_deck.cli graph --top-k 3
+   ```
+
+## Technical Reference
+
+- [gutenbergs_slide_deck/corpus.py](gutenbergs_slide_deck/corpus.py): Pre-1925 Public Domain catalog, estate blocklist, Gutenberg stripper, deterministic 60/40 harvester.
+- [gutenbergs_slide_deck/priors.py](gutenbergs_slide_deck/priors.py): Multi-prior sparse atlas (`global` + 8 regional priors + user blends), leave-one-out MSE audit, Shannon effective rank.
+- [gutenbergs_slide_deck/tlpq.py](gutenbergs_slide_deck/tlpq.py): TLPQ rank-knee analyzer and budget-aware preset dial selector (`compact`, `efficiency_knee`, `max_fidelity`).
+- [gutenbergs_slide_deck/slides.py](gutenbergs_slide_deck/slides.py): Grouped symmetric INT4 Bullion packer/unpacker with SHA-256 tamper guard, slide walker, geodesic interpolator, and Monkey Graph builder.
+- [gutenbergs_slide_deck/cli.py](gutenbergs_slide_deck/cli.py): Offline CLI entry point (`audit-pd`, `priors`, `knee`, `walk`, `graph`).
+- [evidence/](evidence/): Immutable `0444` pre-registration, 32-D 27-human coordinates, and full live-silicon results JSON.
+
+## What We Cannot Say
+
+Passing the offline tests, `GSD2` (`12/12` diagonal wins), and `GSD3` (`erank=93.05`) does not claim `GSD1` linear separability above 55%, does not claim `GSD4` reaches 22/27 MSE wins across unregularized centroids, does not separate translator style from source language in translated classics, and does not certify zero unknown confounds in frozen LLM representations.
+
+- `certifies_zero_unknowns: false`
