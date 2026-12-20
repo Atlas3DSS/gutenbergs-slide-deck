@@ -1,0 +1,25 @@
+{
+  "study_id": "PVFT-CROSS-FAMILY-COLLAR-MOLT-BOLT-01",
+  "version": "1.0",
+  "frozen_utc": "2026-12-20T20:23:00Z",
+  "certifies_zero_unknowns": false,
+  "objective": "Test Owner's Cross-Family Molt-and-Bolt Collar hypothesis: pay a one-time linear/low-rank Adapter Collar between arbitrary base model families (Qwen3.5-0.8B, Meta Llama-3-3B, Qwen3.5-4B, Qwen2.5-7B) calibrated ONLY on a public multilingual Wikipedia anchor set, then teleport personal Bullion flat maps & residual steering vectors ZERO-SHOT across model families with zero target-family personal refitting, and map the exact TLPQ rank x bit knee of the Collar.",
+  "design": {
+    "models": [
+      {"arm": "qwen35_0p8b", "family": "Qwen3.5-Hybrid-GatedDeltaNet", "params_b": 0.75},
+      {"arm": "llama3_3b", "family": "Meta-Llama3-Dense-GQA", "params_b": 3.21},
+      {"arm": "qwen35_4b", "family": "Qwen3.5-Hybrid-GatedDeltaNet", "params_b": 4.21},
+      {"arm": "qwen25_7b", "family": "Qwen2.5-Dense-GQA", "params_b": 7.62}
+    ],
+    "collar_calibration_corpus": "Stratified N=5,200 (2,600 fit / 2,600 eval, 0 article overlap) across 13 orthogonal languages x 10 concepts from pinned 52K Wikipedia dataset",
+    "zeroshot_teleport_corpus": "12 cross-continental pre-1925 US Public Domain authors (disjoint fit/eval passages, ZERO overlap with Wikipedia collar calibration)",
+    "tlpq_collar_grid": {"ranks": [16, 32, 64, 128, 256, 512], "bits": ["fp16", "int4"]},
+    "seed": 20261220
+  },
+  "gates": {
+    "CB1_cross_family_collar_alignment": "On strictly unseen 2,600 multilingual eval contexts, Qwen3.5-4B <-> Meta Llama-3-3B Collar achieves mean cosine >= 0.70 AND exact cross-family 1-NN Top-10 retrieval >= 0.50 (vs 0.0038 random)",
+    "CB2_zeroshot_bullion_author_teleport": "Personal Bullion flat maps fitted ONLY on Qwen3.5-4B and transported ZERO-SHOT via the Wikipedia-only Collar onto Meta Llama-3-3B achieve >= 0.70 12-way Top-1 author accuracy (chance=0.083) AND 12/12 diagonal cosine wins",
+    "CB3_tlpq_int4_collar_knee_under_512kb": "An INT4 low-rank Collar <= 512 KB retains >= 95% of full-rank FP16 Wikipedia cosine AND >= 95% of full-rank zero-shot 12-author teleport accuracy",
+    "CB4_live_logit_residual_stream_collar_bolt": "On live Meta Llama-3-3B next-token NLL (held-out passages), zero-shot Qwen3.5-4B -> Llama-3-3B Collar-teleported residual steering lowers NLL over frozen base on >= 9/12 authors AND beats off-author mean on >= 10/12 authors"
+  }
+}

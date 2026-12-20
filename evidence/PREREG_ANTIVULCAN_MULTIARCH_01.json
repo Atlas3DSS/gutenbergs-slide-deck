@@ -1,0 +1,19 @@
+{
+  "study_id": "PVFT-ANTIVULCAN-MULTIARCH-01",
+  "version": "1.0",
+  "frozen_utc": "2026-12-20T20:20:00Z",
+  "certifies_zero_unknowns": false,
+  "objective": "Cross-architecture replication of PVFT-FOUR-SPLIT-FUZZ-HORIZON-01 (FS3 single-word <=4 fuzz horizon + FS4 Anti-Vulcan 12-author regularized r=2 INT4 Bullion slide diagonal matrix) across Meta Llama-3-3B (DeepHermes-3-Llama-3-3B-Preview) and Qwen2.5-7B-Instruct on the exact same 27 pre-1925 US Public Domain global authors.",
+  "design": {
+    "models": [
+      {"arm": "llama3_3b", "family": "Meta-Llama3-Dense-GQA", "params_b": 3.0},
+      {"arm": "qwen25_7b", "family": "Qwen2.5-Dense-GQA", "params_b": 7.6}
+    ],
+    "corpus": "27 strictly pre-1925 US Public Domain authors, 60/40 disjoint split, 10 experiential words + 12x12 regularized r=2 INT4 o_proj Bullion slides (20 steps, lr=1e-3, wd=0.05)",
+    "seed": 20261220
+  },
+  "gates": {
+    "AV1_fs3_single_word_horizon_replicates": "Both Llama-3-3B and Qwen2.5-7B achieve median single-word d_fuzz in [1.0, 4.0] with >= 8/10 words <= 4",
+    "AV2_fs4_antivulcan_12x12_replicates": "Both Llama-3-3B and Qwen2.5-7B beat frozen base >= 10/12, beat Vulcan-mean slide 12/12, and win diagonal >= 11/12"
+  }
+}

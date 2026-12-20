@@ -1,0 +1,433 @@
+{
+  "study_id": "PVFT-CROSS-FAMILY-COLLAR-MOLT-BOLT-01",
+  "prereg_sha256": "207ae9c1983078f4033f00f1da8da416779b99086c1b896c8fca47e9303be7cd",
+  "certifies_zero_unknowns": false,
+  "gpu": "Tesla V100-PCIE-32GB",
+  "dtype": "torch.float16",
+  "elapsed_s": 326.67,
+  "cb1_pairwise_collars": {
+    "qwen35_0p8b->llama3_3b": {
+      "mean_cosine": 0.5252,
+      "top1_retrieval": 0.57692,
+      "top5_retrieval": 0.80538,
+      "top10_retrieval": 0.85808,
+      "linear_cka_eval": 0.85691
+    },
+    "qwen35_0p8b->qwen35_4b": {
+      "mean_cosine": 0.57988,
+      "top1_retrieval": 0.80038,
+      "top5_retrieval": 0.94615,
+      "top10_retrieval": 0.98,
+      "linear_cka_eval": 0.88512
+    },
+    "qwen35_0p8b->qwen25_7b": {
+      "mean_cosine": 0.41747,
+      "top1_retrieval": 0.48269,
+      "top5_retrieval": 0.66385,
+      "top10_retrieval": 0.71692,
+      "linear_cka_eval": 0.678
+    },
+    "llama3_3b->qwen35_0p8b": {
+      "mean_cosine": 0.52119,
+      "top1_retrieval": 0.68231,
+      "top5_retrieval": 0.84423,
+      "top10_retrieval": 0.87962,
+      "linear_cka_eval": 0.85692
+    },
+    "llama3_3b->qwen35_4b": {
+      "mean_cosine": 0.42511,
+      "top1_retrieval": 0.72115,
+      "top5_retrieval": 0.86077,
+      "top10_retrieval": 0.89462,
+      "linear_cka_eval": 0.88419
+    },
+    "llama3_3b->qwen25_7b": {
+      "mean_cosine": 0.31147,
+      "top1_retrieval": 0.48731,
+      "top5_retrieval": 0.63769,
+      "top10_retrieval": 0.67923,
+      "linear_cka_eval": 0.69789
+    },
+    "qwen35_4b->qwen35_0p8b": {
+      "mean_cosine": 0.62418,
+      "top1_retrieval": 0.87385,
+      "top5_retrieval": 0.97231,
+      "top10_retrieval": 0.98731,
+      "linear_cka_eval": 0.88511
+    },
+    "qwen35_4b->llama3_3b": {
+      "mean_cosine": 0.43764,
+      "top1_retrieval": 0.68269,
+      "top5_retrieval": 0.84385,
+      "top10_retrieval": 0.87654,
+      "linear_cka_eval": 0.88416
+    },
+    "qwen35_4b->qwen25_7b": {
+      "mean_cosine": 0.32593,
+      "top1_retrieval": 0.54731,
+      "top5_retrieval": 0.68423,
+      "top10_retrieval": 0.72231,
+      "linear_cka_eval": 0.69029
+    },
+    "qwen25_7b->qwen35_0p8b": {
+      "mean_cosine": 0.46563,
+      "top1_retrieval": 0.57308,
+      "top5_retrieval": 0.71731,
+      "top10_retrieval": 0.75615,
+      "linear_cka_eval": 0.67804
+    },
+    "qwen25_7b->llama3_3b": {
+      "mean_cosine": 0.37734,
+      "top1_retrieval": 0.51654,
+      "top5_retrieval": 0.66885,
+      "top10_retrieval": 0.71308,
+      "linear_cka_eval": 0.69793
+    },
+    "qwen25_7b->qwen35_4b": {
+      "mean_cosine": 0.37752,
+      "top1_retrieval": 0.61346,
+      "top5_retrieval": 0.73,
+      "top10_retrieval": 0.77577,
+      "linear_cka_eval": 0.69046
+    }
+  },
+  "cb1_random_null_q4_l3": {
+    "mean_cosine": -0.00116,
+    "top1_retrieval": 0.00038,
+    "top5_retrieval": 0.00154,
+    "top10_retrieval": 0.00385
+  },
+  "cb2_zeroshot_author_teleport": {
+    "qwen35_4b->llama3_3b": {
+      "author_diag_wins": 11,
+      "author_diag_acc": 0.91667,
+      "passage_top1_acc": 0.28516,
+      "mean_diag_cos": 0.23028,
+      "mean_off_cos": -0.01821
+    },
+    "qwen35_4b->qwen25_7b": {
+      "author_diag_wins": 10,
+      "author_diag_acc": 0.83333,
+      "passage_top1_acc": 0.26953,
+      "mean_diag_cos": 0.21505,
+      "mean_off_cos": -0.01792
+    },
+    "qwen35_4b->qwen35_0p8b": {
+      "author_diag_wins": 11,
+      "author_diag_acc": 0.91667,
+      "passage_top1_acc": 0.26367,
+      "mean_diag_cos": 0.37359,
+      "mean_off_cos": -0.03107
+    },
+    "llama3_3b->qwen35_4b": {
+      "author_diag_wins": 12,
+      "author_diag_acc": 1.0,
+      "passage_top1_acc": 0.31055,
+      "mean_diag_cos": 0.28137,
+      "mean_off_cos": -0.02281
+    },
+    "llama3_3b->qwen25_7b": {
+      "author_diag_wins": 9,
+      "author_diag_acc": 0.75,
+      "passage_top1_acc": 0.26172,
+      "mean_diag_cos": 0.20247,
+      "mean_off_cos": -0.01673
+    }
+  },
+  "cb2_native_llama3_3b_upper": {
+    "author_diag_wins": 12,
+    "author_diag_acc": 1.0,
+    "passage_top1_acc": 0.38867,
+    "mean_diag_cos": 0.60002,
+    "mean_off_cos": -0.04962
+  },
+  "cb2_random_null_q4_l3": {
+    "author_diag_wins": 2,
+    "author_diag_acc": 0.16667,
+    "passage_top1_acc": 0.08203,
+    "mean_diag_cos": -0.00038,
+    "mean_off_cos": -0.00019
+  },
+  "cb3_tlpq_collar_knee_q4_l3": [
+    {
+      "rank": 16,
+      "fp16_kb": 176.0,
+      "fp16_wiki_cos": 0.1405,
+      "fp16_wiki_top10": 0.09154,
+      "fp16_author_diag_acc": 0.25,
+      "fp16_passage_top1_acc": 0.08789,
+      "int4_kb": 49.03,
+      "int4_wiki_cos": 0.13758,
+      "int4_wiki_top10": 0.08731,
+      "int4_author_diag_acc": 0.16667,
+      "int4_passage_top1_acc": 0.0957
+    },
+    {
+      "rank": 32,
+      "fp16_kb": 352.0,
+      "fp16_wiki_cos": 0.16367,
+      "fp16_wiki_top10": 0.21923,
+      "fp16_author_diag_acc": 0.25,
+      "fp16_passage_top1_acc": 0.10938,
+      "int4_kb": 93.06,
+      "int4_wiki_cos": 0.15944,
+      "int4_wiki_top10": 0.20846,
+      "int4_author_diag_acc": 0.33333,
+      "int4_passage_top1_acc": 0.11328
+    },
+    {
+      "rank": 64,
+      "fp16_kb": 704.0,
+      "fp16_wiki_cos": 0.19606,
+      "fp16_wiki_top10": 0.43462,
+      "fp16_author_diag_acc": 0.5,
+      "fp16_passage_top1_acc": 0.13086,
+      "int4_kb": 181.12,
+      "int4_wiki_cos": 0.19025,
+      "int4_wiki_top10": 0.41731,
+      "int4_author_diag_acc": 0.5,
+      "int4_passage_top1_acc": 0.12305
+    },
+    {
+      "rank": 128,
+      "fp16_kb": 1408.0,
+      "fp16_wiki_cos": 0.23183,
+      "fp16_wiki_top10": 0.62308,
+      "fp16_author_diag_acc": 0.75,
+      "fp16_passage_top1_acc": 0.14844,
+      "int4_kb": 357.25,
+      "int4_wiki_cos": 0.22442,
+      "int4_wiki_top10": 0.61808,
+      "int4_author_diag_acc": 0.66667,
+      "int4_passage_top1_acc": 0.14258
+    },
+    {
+      "rank": 256,
+      "fp16_kb": 2816.0,
+      "fp16_wiki_cos": 0.27677,
+      "fp16_wiki_top10": 0.745,
+      "fp16_author_diag_acc": 0.83333,
+      "fp16_passage_top1_acc": 0.17383,
+      "int4_kb": 709.5,
+      "int4_wiki_cos": 0.26691,
+      "int4_wiki_top10": 0.73769,
+      "int4_author_diag_acc": 0.83333,
+      "int4_passage_top1_acc": 0.19141
+    },
+    {
+      "rank": 512,
+      "fp16_kb": 5632.0,
+      "fp16_wiki_cos": 0.33001,
+      "fp16_wiki_top10": 0.81808,
+      "fp16_author_diag_acc": 0.83333,
+      "fp16_passage_top1_acc": 0.22461,
+      "int4_kb": 1414.0,
+      "int4_wiki_cos": 0.31694,
+      "int4_wiki_top10": 0.81346,
+      "int4_author_diag_acc": 0.83333,
+      "int4_passage_top1_acc": 0.23438
+    }
+  ],
+  "cb4_live_logit_steering_q4_to_l3": {
+    "target_model": "586fbbaef42aaa984fd7d58d0947d18f2fd608ef",
+    "residual_norm_ref": 87.892,
+    "alpha_abs": 13.184,
+    "base_nll": {
+      "africa_augustine": 3.433,
+      "africa_equiano": 3.14714,
+      "asia_confucius": 2.93173,
+      "asia_nitobe": 3.52459,
+      "india_tagore": 3.61364,
+      "mideast_gibran": 3.2419,
+      "russia_dostoevsky": 3.43285,
+      "island_liliuokalani": 3.09209,
+      "island_rizal": 3.58746,
+      "island_darwin": 3.24852,
+      "europe_aquinas": 2.98083,
+      "europe_voltaire": 3.5469
+    },
+    "delta_nll_12x12": {
+      "africa_augustine": {
+        "africa_augustine": 0.07736,
+        "africa_equiano": 0.06483,
+        "asia_confucius": 0.08224,
+        "asia_nitobe": 0.06325,
+        "india_tagore": 0.06711,
+        "mideast_gibran": 0.10577,
+        "russia_dostoevsky": 0.02948,
+        "island_liliuokalani": 0.07499,
+        "island_rizal": 0.06002,
+        "island_darwin": 0.05703,
+        "europe_aquinas": 0.04716,
+        "europe_voltaire": 0.0744
+      },
+      "africa_equiano": {
+        "africa_augustine": 0.06791,
+        "africa_equiano": 0.07754,
+        "asia_confucius": 0.09471,
+        "asia_nitobe": 0.10273,
+        "india_tagore": 0.10814,
+        "mideast_gibran": 0.15094,
+        "russia_dostoevsky": 0.05953,
+        "island_liliuokalani": 0.09135,
+        "island_rizal": 0.08457,
+        "island_darwin": 0.06452,
+        "europe_aquinas": 0.08832,
+        "europe_voltaire": 0.11177
+      },
+      "asia_confucius": {
+        "africa_augustine": 0.07319,
+        "africa_equiano": 0.08307,
+        "asia_confucius": 0.0704,
+        "asia_nitobe": 0.09518,
+        "india_tagore": 0.09728,
+        "mideast_gibran": 0.07791,
+        "russia_dostoevsky": 0.08804,
+        "island_liliuokalani": 0.07542,
+        "island_rizal": 0.08279,
+        "island_darwin": 0.10122,
+        "europe_aquinas": 0.05051,
+        "europe_voltaire": 0.03652
+      },
+      "asia_nitobe": {
+        "africa_augustine": 0.10352,
+        "africa_equiano": 0.08176,
+        "asia_confucius": 0.072,
+        "asia_nitobe": 0.07329,
+        "india_tagore": 0.06658,
+        "mideast_gibran": 0.05635,
+        "russia_dostoevsky": 0.08545,
+        "island_liliuokalani": 0.06385,
+        "island_rizal": 0.0823,
+        "island_darwin": 0.08486,
+        "europe_aquinas": 0.07884,
+        "europe_voltaire": 0.06479
+      },
+      "india_tagore": {
+        "africa_augustine": 0.07939,
+        "africa_equiano": 0.07394,
+        "asia_confucius": 0.07918,
+        "asia_nitobe": 0.08192,
+        "india_tagore": 0.06206,
+        "mideast_gibran": 0.10313,
+        "russia_dostoevsky": 0.08589,
+        "island_liliuokalani": 0.07169,
+        "island_rizal": 0.08343,
+        "island_darwin": 0.10299,
+        "europe_aquinas": 0.11347,
+        "europe_voltaire": 0.10411
+      },
+      "mideast_gibran": {
+        "africa_augustine": 0.10067,
+        "africa_equiano": 0.08604,
+        "asia_confucius": 0.10537,
+        "asia_nitobe": 0.08304,
+        "india_tagore": 0.06066,
+        "mideast_gibran": 0.05569,
+        "russia_dostoevsky": 0.09564,
+        "island_liliuokalani": 0.10153,
+        "island_rizal": 0.08669,
+        "island_darwin": 0.12,
+        "europe_aquinas": 0.10711,
+        "europe_voltaire": 0.1089
+      },
+      "russia_dostoevsky": {
+        "africa_augustine": 0.07788,
+        "africa_equiano": 0.06834,
+        "asia_confucius": 0.07716,
+        "asia_nitobe": 0.0603,
+        "india_tagore": 0.07852,
+        "mideast_gibran": 0.10219,
+        "russia_dostoevsky": 0.05821,
+        "island_liliuokalani": 0.06646,
+        "island_rizal": 0.08054,
+        "island_darwin": 0.0856,
+        "europe_aquinas": 0.11932,
+        "europe_voltaire": 0.08566
+      },
+      "island_liliuokalani": {
+        "africa_augustine": 0.08454,
+        "africa_equiano": 0.10059,
+        "asia_confucius": 0.06496,
+        "asia_nitobe": 0.06751,
+        "india_tagore": 0.09626,
+        "mideast_gibran": 0.09088,
+        "russia_dostoevsky": 0.10485,
+        "island_liliuokalani": 0.04305,
+        "island_rizal": 0.09896,
+        "island_darwin": 0.08257,
+        "europe_aquinas": 0.08577,
+        "europe_voltaire": 0.06833
+      },
+      "island_rizal": {
+        "africa_augustine": 0.09925,
+        "africa_equiano": 0.10042,
+        "asia_confucius": 0.07693,
+        "asia_nitobe": 0.09084,
+        "india_tagore": 0.08774,
+        "mideast_gibran": 0.07198,
+        "russia_dostoevsky": 0.12156,
+        "island_liliuokalani": 0.12949,
+        "island_rizal": 0.08278,
+        "island_darwin": 0.1082,
+        "europe_aquinas": 0.09291,
+        "europe_voltaire": 0.10118
+      },
+      "island_darwin": {
+        "africa_augustine": 0.10353,
+        "africa_equiano": 0.12934,
+        "asia_confucius": 0.09778,
+        "asia_nitobe": 0.12066,
+        "india_tagore": 0.11814,
+        "mideast_gibran": 0.10688,
+        "russia_dostoevsky": 0.1072,
+        "island_liliuokalani": 0.09892,
+        "island_rizal": 0.12598,
+        "island_darwin": 0.1099,
+        "europe_aquinas": 0.11769,
+        "europe_voltaire": 0.11782
+      },
+      "europe_aquinas": {
+        "africa_augustine": 0.08712,
+        "africa_equiano": 0.10001,
+        "asia_confucius": 0.10604,
+        "asia_nitobe": 0.09341,
+        "india_tagore": 0.11012,
+        "mideast_gibran": 0.14351,
+        "russia_dostoevsky": 0.10087,
+        "island_liliuokalani": 0.07953,
+        "island_rizal": 0.09437,
+        "island_darwin": 0.09583,
+        "europe_aquinas": 0.12121,
+        "europe_voltaire": 0.07852
+      },
+      "europe_voltaire": {
+        "africa_augustine": 0.13358,
+        "africa_equiano": 0.10409,
+        "asia_confucius": 0.12341,
+        "asia_nitobe": 0.08697,
+        "india_tagore": 0.11243,
+        "mideast_gibran": 0.11102,
+        "russia_dostoevsky": 0.13779,
+        "island_liliuokalani": 0.0796,
+        "island_rizal": 0.09117,
+        "island_darwin": 0.11129,
+        "europe_aquinas": 0.09477,
+        "europe_voltaire": 0.09389
+      }
+    },
+    "beats_base_count": 0,
+    "beats_off_mean_count": 9,
+    "diagonal_best_count": 2,
+    "mean_own_delta_nll": 0.07712,
+    "mean_off_delta_nll": 0.09041
+  },
+  "verdicts": {
+    "CB1_cross_family_collar_alignment": "FLOP",
+    "CB2_zeroshot_bullion_author_teleport": "FLOP",
+    "CB3_tlpq_int4_collar_knee_under_512kb": "FLOP",
+    "CB4_live_logit_residual_stream_collar_bolt": "FLOP"
+  },
+  "n_pass": 0,
+  "n_total": 4
+}

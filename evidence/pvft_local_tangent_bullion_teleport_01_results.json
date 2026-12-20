@@ -1,0 +1,661 @@
+{
+  "study_id": "PVFT-LOCAL-TANGENT-BULLION-TELEPORT-01",
+  "prereg_sha256": "a6fabebb60d8cf8e00fe3b1618c5005e4256277e223c0e923be20bf75e003cd3",
+  "certifies_zero_unknowns": false,
+  "gpu": "Tesla V100-PCIE-32GB",
+  "elapsed_s": 199.41,
+  "by_k": {
+    "8": {
+      "core_int4_kb": 0.047,
+      "mean_12pair_int4_author_acc": 0.6528,
+      "qwen35_4b_to_llama3_3b_int4_wins": 9,
+      "llama3_3b_to_qwen35_4b_int4_wins": 10,
+      "max_int4_author_drop": 1,
+      "pairs": {
+        "qwen35_0p8b->llama3_3b": {
+          "k": 8,
+          "core_int4_kb": 0.047,
+          "fp32_wins": 7,
+          "fp32_passage_top1": 0.1719,
+          "fp32_diag_cos": 0.6523,
+          "int4_wins": 8,
+          "int4_passage_top1": 0.1797,
+          "int4_diag_cos": 0.6467
+        },
+        "qwen35_0p8b->qwen35_4b": {
+          "k": 8,
+          "core_int4_kb": 0.047,
+          "fp32_wins": 8,
+          "fp32_passage_top1": 0.1699,
+          "fp32_diag_cos": 0.663,
+          "int4_wins": 7,
+          "int4_passage_top1": 0.168,
+          "int4_diag_cos": 0.6536
+        },
+        "qwen35_0p8b->qwen25_7b": {
+          "k": 8,
+          "core_int4_kb": 0.047,
+          "fp32_wins": 4,
+          "fp32_passage_top1": 0.1641,
+          "fp32_diag_cos": 0.5908,
+          "int4_wins": 5,
+          "int4_passage_top1": 0.1641,
+          "int4_diag_cos": 0.5915
+        },
+        "llama3_3b->qwen35_0p8b": {
+          "k": 8,
+          "core_int4_kb": 0.047,
+          "fp32_wins": 9,
+          "fp32_passage_top1": 0.2109,
+          "fp32_diag_cos": 0.715,
+          "int4_wins": 10,
+          "int4_passage_top1": 0.2148,
+          "int4_diag_cos": 0.7064
+        },
+        "llama3_3b->qwen35_4b": {
+          "k": 8,
+          "core_int4_kb": 0.047,
+          "fp32_wins": 10,
+          "fp32_passage_top1": 0.2129,
+          "fp32_diag_cos": 0.712,
+          "int4_wins": 10,
+          "int4_passage_top1": 0.2109,
+          "int4_diag_cos": 0.7142
+        },
+        "llama3_3b->qwen25_7b": {
+          "k": 8,
+          "core_int4_kb": 0.047,
+          "fp32_wins": 7,
+          "fp32_passage_top1": 0.1973,
+          "fp32_diag_cos": 0.6357,
+          "int4_wins": 7,
+          "int4_passage_top1": 0.1797,
+          "int4_diag_cos": 0.637
+        },
+        "qwen35_4b->qwen35_0p8b": {
+          "k": 8,
+          "core_int4_kb": 0.047,
+          "fp32_wins": 10,
+          "fp32_passage_top1": 0.2051,
+          "fp32_diag_cos": 0.7132,
+          "int4_wins": 9,
+          "int4_passage_top1": 0.1992,
+          "int4_diag_cos": 0.6966
+        },
+        "qwen35_4b->llama3_3b": {
+          "k": 8,
+          "core_int4_kb": 0.047,
+          "fp32_wins": 9,
+          "fp32_passage_top1": 0.1934,
+          "fp32_diag_cos": 0.7112,
+          "int4_wins": 9,
+          "int4_passage_top1": 0.2031,
+          "int4_diag_cos": 0.7251
+        },
+        "qwen35_4b->qwen25_7b": {
+          "k": 8,
+          "core_int4_kb": 0.047,
+          "fp32_wins": 5,
+          "fp32_passage_top1": 0.1973,
+          "fp32_diag_cos": 0.6247,
+          "int4_wins": 5,
+          "int4_passage_top1": 0.2031,
+          "int4_diag_cos": 0.6197
+        },
+        "qwen25_7b->qwen35_0p8b": {
+          "k": 8,
+          "core_int4_kb": 0.047,
+          "fp32_wins": 8,
+          "fp32_passage_top1": 0.1797,
+          "fp32_diag_cos": 0.6312,
+          "int4_wins": 9,
+          "int4_passage_top1": 0.1855,
+          "int4_diag_cos": 0.6399
+        },
+        "qwen25_7b->llama3_3b": {
+          "k": 8,
+          "core_int4_kb": 0.047,
+          "fp32_wins": 9,
+          "fp32_passage_top1": 0.1855,
+          "fp32_diag_cos": 0.6288,
+          "int4_wins": 8,
+          "int4_passage_top1": 0.1719,
+          "int4_diag_cos": 0.629
+        },
+        "qwen25_7b->qwen35_4b": {
+          "k": 8,
+          "core_int4_kb": 0.047,
+          "fp32_wins": 7,
+          "fp32_passage_top1": 0.1797,
+          "fp32_diag_cos": 0.6143,
+          "int4_wins": 7,
+          "int4_passage_top1": 0.1699,
+          "int4_diag_cos": 0.6224
+        }
+      }
+    },
+    "16": {
+      "core_int4_kb": 0.156,
+      "mean_12pair_int4_author_acc": 0.8264,
+      "qwen35_4b_to_llama3_3b_int4_wins": 9,
+      "llama3_3b_to_qwen35_4b_int4_wins": 12,
+      "max_int4_author_drop": 2,
+      "pairs": {
+        "qwen35_0p8b->llama3_3b": {
+          "k": 16,
+          "core_int4_kb": 0.156,
+          "fp32_wins": 9,
+          "fp32_passage_top1": 0.2383,
+          "fp32_diag_cos": 0.6613,
+          "int4_wins": 9,
+          "int4_passage_top1": 0.2441,
+          "int4_diag_cos": 0.6578
+        },
+        "qwen35_0p8b->qwen35_4b": {
+          "k": 16,
+          "core_int4_kb": 0.156,
+          "fp32_wins": 10,
+          "fp32_passage_top1": 0.2402,
+          "fp32_diag_cos": 0.6788,
+          "int4_wins": 11,
+          "int4_passage_top1": 0.2422,
+          "int4_diag_cos": 0.6743
+        },
+        "qwen35_0p8b->qwen25_7b": {
+          "k": 16,
+          "core_int4_kb": 0.156,
+          "fp32_wins": 8,
+          "fp32_passage_top1": 0.2168,
+          "fp32_diag_cos": 0.5918,
+          "int4_wins": 8,
+          "int4_passage_top1": 0.2051,
+          "int4_diag_cos": 0.599
+        },
+        "llama3_3b->qwen35_0p8b": {
+          "k": 16,
+          "core_int4_kb": 0.156,
+          "fp32_wins": 11,
+          "fp32_passage_top1": 0.2207,
+          "fp32_diag_cos": 0.6791,
+          "int4_wins": 11,
+          "int4_passage_top1": 0.2246,
+          "int4_diag_cos": 0.678
+        },
+        "llama3_3b->qwen35_4b": {
+          "k": 16,
+          "core_int4_kb": 0.156,
+          "fp32_wins": 12,
+          "fp32_passage_top1": 0.2383,
+          "fp32_diag_cos": 0.698,
+          "int4_wins": 12,
+          "int4_passage_top1": 0.2422,
+          "int4_diag_cos": 0.6957
+        },
+        "llama3_3b->qwen25_7b": {
+          "k": 16,
+          "core_int4_kb": 0.156,
+          "fp32_wins": 9,
+          "fp32_passage_top1": 0.2285,
+          "fp32_diag_cos": 0.6194,
+          "int4_wins": 9,
+          "int4_passage_top1": 0.2246,
+          "int4_diag_cos": 0.622
+        },
+        "qwen35_4b->qwen35_0p8b": {
+          "k": 16,
+          "core_int4_kb": 0.156,
+          "fp32_wins": 11,
+          "fp32_passage_top1": 0.2324,
+          "fp32_diag_cos": 0.6893,
+          "int4_wins": 9,
+          "int4_passage_top1": 0.2324,
+          "int4_diag_cos": 0.6754
+        },
+        "qwen35_4b->llama3_3b": {
+          "k": 16,
+          "core_int4_kb": 0.156,
+          "fp32_wins": 9,
+          "fp32_passage_top1": 0.252,
+          "fp32_diag_cos": 0.6938,
+          "int4_wins": 9,
+          "int4_passage_top1": 0.2559,
+          "int4_diag_cos": 0.6998
+        },
+        "qwen35_4b->qwen25_7b": {
+          "k": 16,
+          "core_int4_kb": 0.156,
+          "fp32_wins": 9,
+          "fp32_passage_top1": 0.2441,
+          "fp32_diag_cos": 0.6402,
+          "int4_wins": 9,
+          "int4_passage_top1": 0.2422,
+          "int4_diag_cos": 0.6323
+        },
+        "qwen25_7b->qwen35_0p8b": {
+          "k": 16,
+          "core_int4_kb": 0.156,
+          "fp32_wins": 11,
+          "fp32_passage_top1": 0.2285,
+          "fp32_diag_cos": 0.6505,
+          "int4_wins": 11,
+          "int4_passage_top1": 0.2305,
+          "int4_diag_cos": 0.6522
+        },
+        "qwen25_7b->llama3_3b": {
+          "k": 16,
+          "core_int4_kb": 0.156,
+          "fp32_wins": 11,
+          "fp32_passage_top1": 0.2305,
+          "fp32_diag_cos": 0.6578,
+          "int4_wins": 10,
+          "int4_passage_top1": 0.2148,
+          "int4_diag_cos": 0.6502
+        },
+        "qwen25_7b->qwen35_4b": {
+          "k": 16,
+          "core_int4_kb": 0.156,
+          "fp32_wins": 11,
+          "fp32_passage_top1": 0.252,
+          "fp32_diag_cos": 0.6793,
+          "int4_wins": 11,
+          "int4_passage_top1": 0.2598,
+          "int4_diag_cos": 0.6796
+        }
+      }
+    },
+    "32": {
+      "core_int4_kb": 0.562,
+      "mean_12pair_int4_author_acc": 0.9306,
+      "qwen35_4b_to_llama3_3b_int4_wins": 11,
+      "llama3_3b_to_qwen35_4b_int4_wins": 12,
+      "max_int4_author_drop": 1,
+      "pairs": {
+        "qwen35_0p8b->llama3_3b": {
+          "k": 32,
+          "core_int4_kb": 0.562,
+          "fp32_wins": 10,
+          "fp32_passage_top1": 0.2852,
+          "fp32_diag_cos": 0.6251,
+          "int4_wins": 10,
+          "int4_passage_top1": 0.2852,
+          "int4_diag_cos": 0.6173
+        },
+        "qwen35_0p8b->qwen35_4b": {
+          "k": 32,
+          "core_int4_kb": 0.562,
+          "fp32_wins": 10,
+          "fp32_passage_top1": 0.2852,
+          "fp32_diag_cos": 0.6364,
+          "int4_wins": 11,
+          "int4_passage_top1": 0.2734,
+          "int4_diag_cos": 0.6294
+        },
+        "qwen35_0p8b->qwen25_7b": {
+          "k": 32,
+          "core_int4_kb": 0.562,
+          "fp32_wins": 9,
+          "fp32_passage_top1": 0.2695,
+          "fp32_diag_cos": 0.5875,
+          "int4_wins": 9,
+          "int4_passage_top1": 0.2676,
+          "int4_diag_cos": 0.5853
+        },
+        "llama3_3b->qwen35_0p8b": {
+          "k": 32,
+          "core_int4_kb": 0.562,
+          "fp32_wins": 10,
+          "fp32_passage_top1": 0.2598,
+          "fp32_diag_cos": 0.6598,
+          "int4_wins": 10,
+          "int4_passage_top1": 0.2656,
+          "int4_diag_cos": 0.6587
+        },
+        "llama3_3b->qwen35_4b": {
+          "k": 32,
+          "core_int4_kb": 0.562,
+          "fp32_wins": 12,
+          "fp32_passage_top1": 0.291,
+          "fp32_diag_cos": 0.6805,
+          "int4_wins": 12,
+          "int4_passage_top1": 0.2871,
+          "int4_diag_cos": 0.6766
+        },
+        "llama3_3b->qwen25_7b": {
+          "k": 32,
+          "core_int4_kb": 0.562,
+          "fp32_wins": 12,
+          "fp32_passage_top1": 0.2812,
+          "fp32_diag_cos": 0.655,
+          "int4_wins": 12,
+          "int4_passage_top1": 0.2773,
+          "int4_diag_cos": 0.6439
+        },
+        "qwen35_4b->qwen35_0p8b": {
+          "k": 32,
+          "core_int4_kb": 0.562,
+          "fp32_wins": 11,
+          "fp32_passage_top1": 0.2676,
+          "fp32_diag_cos": 0.6719,
+          "int4_wins": 11,
+          "int4_passage_top1": 0.2637,
+          "int4_diag_cos": 0.6629
+        },
+        "qwen35_4b->llama3_3b": {
+          "k": 32,
+          "core_int4_kb": 0.562,
+          "fp32_wins": 12,
+          "fp32_passage_top1": 0.3008,
+          "fp32_diag_cos": 0.6826,
+          "int4_wins": 11,
+          "int4_passage_top1": 0.3066,
+          "int4_diag_cos": 0.6853
+        },
+        "qwen35_4b->qwen25_7b": {
+          "k": 32,
+          "core_int4_kb": 0.562,
+          "fp32_wins": 12,
+          "fp32_passage_top1": 0.2754,
+          "fp32_diag_cos": 0.6567,
+          "int4_wins": 12,
+          "int4_passage_top1": 0.2754,
+          "int4_diag_cos": 0.6556
+        },
+        "qwen25_7b->qwen35_0p8b": {
+          "k": 32,
+          "core_int4_kb": 0.562,
+          "fp32_wins": 12,
+          "fp32_passage_top1": 0.25,
+          "fp32_diag_cos": 0.6523,
+          "int4_wins": 12,
+          "int4_passage_top1": 0.2539,
+          "int4_diag_cos": 0.6386
+        },
+        "qwen25_7b->llama3_3b": {
+          "k": 32,
+          "core_int4_kb": 0.562,
+          "fp32_wins": 12,
+          "fp32_passage_top1": 0.2988,
+          "fp32_diag_cos": 0.6783,
+          "int4_wins": 12,
+          "int4_passage_top1": 0.293,
+          "int4_diag_cos": 0.6723
+        },
+        "qwen25_7b->qwen35_4b": {
+          "k": 32,
+          "core_int4_kb": 0.562,
+          "fp32_wins": 11,
+          "fp32_passage_top1": 0.2871,
+          "fp32_diag_cos": 0.6653,
+          "int4_wins": 12,
+          "int4_passage_top1": 0.2793,
+          "int4_diag_cos": 0.6605
+        }
+      }
+    },
+    "64": {
+      "core_int4_kb": 2.125,
+      "mean_12pair_int4_author_acc": 0.9792,
+      "qwen35_4b_to_llama3_3b_int4_wins": 12,
+      "llama3_3b_to_qwen35_4b_int4_wins": 12,
+      "max_int4_author_drop": 0,
+      "pairs": {
+        "qwen35_0p8b->llama3_3b": {
+          "k": 64,
+          "core_int4_kb": 2.125,
+          "fp32_wins": 11,
+          "fp32_passage_top1": 0.3184,
+          "fp32_diag_cos": 0.6198,
+          "int4_wins": 11,
+          "int4_passage_top1": 0.3223,
+          "int4_diag_cos": 0.6178
+        },
+        "qwen35_0p8b->qwen35_4b": {
+          "k": 64,
+          "core_int4_kb": 2.125,
+          "fp32_wins": 11,
+          "fp32_passage_top1": 0.3145,
+          "fp32_diag_cos": 0.6203,
+          "int4_wins": 11,
+          "int4_passage_top1": 0.3145,
+          "int4_diag_cos": 0.6104
+        },
+        "qwen35_0p8b->qwen25_7b": {
+          "k": 64,
+          "core_int4_kb": 2.125,
+          "fp32_wins": 11,
+          "fp32_passage_top1": 0.3008,
+          "fp32_diag_cos": 0.5773,
+          "int4_wins": 11,
+          "int4_passage_top1": 0.3086,
+          "int4_diag_cos": 0.5789
+        },
+        "llama3_3b->qwen35_0p8b": {
+          "k": 64,
+          "core_int4_kb": 2.125,
+          "fp32_wins": 12,
+          "fp32_passage_top1": 0.2949,
+          "fp32_diag_cos": 0.6382,
+          "int4_wins": 12,
+          "int4_passage_top1": 0.2988,
+          "int4_diag_cos": 0.6371
+        },
+        "llama3_3b->qwen35_4b": {
+          "k": 64,
+          "core_int4_kb": 2.125,
+          "fp32_wins": 12,
+          "fp32_passage_top1": 0.3086,
+          "fp32_diag_cos": 0.6499,
+          "int4_wins": 12,
+          "int4_passage_top1": 0.3086,
+          "int4_diag_cos": 0.6409
+        },
+        "llama3_3b->qwen25_7b": {
+          "k": 64,
+          "core_int4_kb": 2.125,
+          "fp32_wins": 12,
+          "fp32_passage_top1": 0.3223,
+          "fp32_diag_cos": 0.6419,
+          "int4_wins": 12,
+          "int4_passage_top1": 0.3164,
+          "int4_diag_cos": 0.6297
+        },
+        "qwen35_4b->qwen35_0p8b": {
+          "k": 64,
+          "core_int4_kb": 2.125,
+          "fp32_wins": 12,
+          "fp32_passage_top1": 0.293,
+          "fp32_diag_cos": 0.6597,
+          "int4_wins": 12,
+          "int4_passage_top1": 0.2773,
+          "int4_diag_cos": 0.6466
+        },
+        "qwen35_4b->llama3_3b": {
+          "k": 64,
+          "core_int4_kb": 2.125,
+          "fp32_wins": 12,
+          "fp32_passage_top1": 0.3418,
+          "fp32_diag_cos": 0.6775,
+          "int4_wins": 12,
+          "int4_passage_top1": 0.334,
+          "int4_diag_cos": 0.6668
+        },
+        "qwen35_4b->qwen25_7b": {
+          "k": 64,
+          "core_int4_kb": 2.125,
+          "fp32_wins": 12,
+          "fp32_passage_top1": 0.3164,
+          "fp32_diag_cos": 0.6503,
+          "int4_wins": 12,
+          "int4_passage_top1": 0.3086,
+          "int4_diag_cos": 0.6444
+        },
+        "qwen25_7b->qwen35_0p8b": {
+          "k": 64,
+          "core_int4_kb": 2.125,
+          "fp32_wins": 12,
+          "fp32_passage_top1": 0.2891,
+          "fp32_diag_cos": 0.6275,
+          "int4_wins": 12,
+          "int4_passage_top1": 0.2949,
+          "int4_diag_cos": 0.6155
+        },
+        "qwen25_7b->llama3_3b": {
+          "k": 64,
+          "core_int4_kb": 2.125,
+          "fp32_wins": 12,
+          "fp32_passage_top1": 0.332,
+          "fp32_diag_cos": 0.6697,
+          "int4_wins": 12,
+          "int4_passage_top1": 0.334,
+          "int4_diag_cos": 0.6575
+        },
+        "qwen25_7b->qwen35_4b": {
+          "k": 64,
+          "core_int4_kb": 2.125,
+          "fp32_wins": 12,
+          "fp32_passage_top1": 0.3125,
+          "fp32_diag_cos": 0.6477,
+          "int4_wins": 12,
+          "int4_passage_top1": 0.3105,
+          "int4_diag_cos": 0.6422
+        }
+      }
+    },
+    "128": {
+      "core_int4_kb": 8.25,
+      "mean_12pair_int4_author_acc": 0.9792,
+      "qwen35_4b_to_llama3_3b_int4_wins": 12,
+      "llama3_3b_to_qwen35_4b_int4_wins": 12,
+      "max_int4_author_drop": 0,
+      "pairs": {
+        "qwen35_0p8b->llama3_3b": {
+          "k": 128,
+          "core_int4_kb": 8.25,
+          "fp32_wins": 11,
+          "fp32_passage_top1": 0.334,
+          "fp32_diag_cos": 0.5986,
+          "int4_wins": 11,
+          "int4_passage_top1": 0.3379,
+          "int4_diag_cos": 0.6005
+        },
+        "qwen35_0p8b->qwen35_4b": {
+          "k": 128,
+          "core_int4_kb": 8.25,
+          "fp32_wins": 11,
+          "fp32_passage_top1": 0.332,
+          "fp32_diag_cos": 0.6068,
+          "int4_wins": 11,
+          "int4_passage_top1": 0.3242,
+          "int4_diag_cos": 0.5978
+        },
+        "qwen35_0p8b->qwen25_7b": {
+          "k": 128,
+          "core_int4_kb": 8.25,
+          "fp32_wins": 11,
+          "fp32_passage_top1": 0.3125,
+          "fp32_diag_cos": 0.5597,
+          "int4_wins": 11,
+          "int4_passage_top1": 0.3125,
+          "int4_diag_cos": 0.5544
+        },
+        "llama3_3b->qwen35_0p8b": {
+          "k": 128,
+          "core_int4_kb": 8.25,
+          "fp32_wins": 12,
+          "fp32_passage_top1": 0.3008,
+          "fp32_diag_cos": 0.6172,
+          "int4_wins": 12,
+          "int4_passage_top1": 0.3105,
+          "int4_diag_cos": 0.6198
+        },
+        "llama3_3b->qwen35_4b": {
+          "k": 128,
+          "core_int4_kb": 8.25,
+          "fp32_wins": 12,
+          "fp32_passage_top1": 0.3301,
+          "fp32_diag_cos": 0.6354,
+          "int4_wins": 12,
+          "int4_passage_top1": 0.332,
+          "int4_diag_cos": 0.625
+        },
+        "llama3_3b->qwen25_7b": {
+          "k": 128,
+          "core_int4_kb": 8.25,
+          "fp32_wins": 12,
+          "fp32_passage_top1": 0.3281,
+          "fp32_diag_cos": 0.6146,
+          "int4_wins": 12,
+          "int4_passage_top1": 0.3242,
+          "int4_diag_cos": 0.5993
+        },
+        "qwen35_4b->qwen35_0p8b": {
+          "k": 128,
+          "core_int4_kb": 8.25,
+          "fp32_wins": 12,
+          "fp32_passage_top1": 0.3203,
+          "fp32_diag_cos": 0.6415,
+          "int4_wins": 12,
+          "int4_passage_top1": 0.3125,
+          "int4_diag_cos": 0.6276
+        },
+        "qwen35_4b->llama3_3b": {
+          "k": 128,
+          "core_int4_kb": 8.25,
+          "fp32_wins": 12,
+          "fp32_passage_top1": 0.3613,
+          "fp32_diag_cos": 0.6618,
+          "int4_wins": 12,
+          "int4_passage_top1": 0.3613,
+          "int4_diag_cos": 0.6546
+        },
+        "qwen35_4b->qwen25_7b": {
+          "k": 128,
+          "core_int4_kb": 8.25,
+          "fp32_wins": 12,
+          "fp32_passage_top1": 0.3281,
+          "fp32_diag_cos": 0.6253,
+          "int4_wins": 12,
+          "int4_passage_top1": 0.3359,
+          "int4_diag_cos": 0.6167
+        },
+        "qwen25_7b->qwen35_0p8b": {
+          "k": 128,
+          "core_int4_kb": 8.25,
+          "fp32_wins": 12,
+          "fp32_passage_top1": 0.3105,
+          "fp32_diag_cos": 0.6058,
+          "int4_wins": 12,
+          "int4_passage_top1": 0.3125,
+          "int4_diag_cos": 0.5907
+        },
+        "qwen25_7b->llama3_3b": {
+          "k": 128,
+          "core_int4_kb": 8.25,
+          "fp32_wins": 12,
+          "fp32_passage_top1": 0.3359,
+          "fp32_diag_cos": 0.6457,
+          "int4_wins": 12,
+          "int4_passage_top1": 0.3574,
+          "int4_diag_cos": 0.6246
+        },
+        "qwen25_7b->qwen35_4b": {
+          "k": 128,
+          "core_int4_kb": 8.25,
+          "fp32_wins": 12,
+          "fp32_passage_top1": 0.332,
+          "fp32_diag_cos": 0.6278,
+          "int4_wins": 12,
+          "int4_passage_top1": 0.3418,
+          "int4_diag_cos": 0.6271
+        }
+      }
+    }
+  },
+  "verdicts": {
+    "LT1_tiny_core_zeroshot_12author_teleport": "PASS",
+    "LT2_four_family_all_pairs_beats_chance_10x": "PASS",
+    "LT3_int4_quantization_core_lossless": "FLOP"
+  },
+  "n_pass": 2,
+  "n_total": 3
+}

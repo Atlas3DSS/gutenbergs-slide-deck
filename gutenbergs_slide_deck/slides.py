@@ -46,6 +46,11 @@ MONKEY_GRAPH_SISTER_REPOS: tuple[dict[str, str], ...] = (
         "edge": "eval_consumer",
         "role": "Deterministic zero-LLM-judge Kaggle benchmark suite.",
     },
+    {
+        "repo": "Atlas3DSS/quotient-manifold-bridges",
+        "edge": "math_subthesis",
+        "role": "Prose-stripped mathematical sub-thesis: 5 coupled classical conservation inequalities and 9 attack vectors.",
+    },
 )
 
 

@@ -1,0 +1,25 @@
+{
+  "study_id": "PVFT-MULTISCALE-13LANG-FUZZ-UNIVERSALITY-01",
+  "version": "1.0",
+  "frozen_utc": "2026-12-20T20:05:00Z",
+  "certifies_zero_unknowns": false,
+  "objective": "Test universality of the newly discovered subspace fractionalization scaling law d_fuzz ~ log2(N_fit / n_fuzz) (n_fuzz ~ 12-15, d=4 zero-overfit transition) across 3 completely independent model families & scales on Quincy V100s in parallel (Qwen3.5-0.8B hybrid GatedDeltaNet, DeepHermes-3-Llama-3-3B pure dense Llama-3, Qwen2.5-7B-Instruct pure dense Qwen2.5) on the EXACT SAME SHA-256-pinned N~52,000 (400/concept x 10 concepts x 13 orthogonal languages) native-script Wikipedia dataset.",
+  "design": {
+    "target_per_concept": 400,
+    "n_fit_per_cell_target": 200,
+    "n_eval_per_cell_target": 200,
+    "predicted_single_cell_dfuzz": "log2(200 / 12.5) = 4.0",
+    "predicted_language_dfuzz": "log2(2000 / 12.5) ~ 7.0",
+    "models": [
+      {"arm": "qwen35_0p8b", "family": "Qwen3.5-Hybrid-GatedDeltaNet", "params_b": 0.8},
+      {"arm": "llama3_3b", "family": "Meta-Llama3-Dense-GQA", "params_b": 3.0},
+      {"arm": "qwen25_7b", "family": "Qwen2.5-Dense-GQA", "params_b": 7.0}
+    ],
+    "seed": 20261220
+  },
+  "gates": {
+    "U1_single_cell_scaling_law_holds_all_3_models": "At N_fit~200/cell (130 cells), every model achieves median strict d_fuzz in [3.0, 5.0] AND median leaf size n_fuzz = N_fit / 2^d_fuzz in [8.0, 25.0]",
+    "U2_language_13_cross_family_invariance_all_3_models": "Across all 13 orthogonal languages (N_fit~2000 each), every model shows |median(non-EN d_fuzz) - EN d_fuzz| <= 1.0 AND min Shannon erank >= 15.0",
+    "U3_global_52k_gen_gap_zero_to_positive_transition": "On the full ~52K pooled manifold (d=0..9), gen_gap is near zero (<= 0.002) through d=4 and monotonically increases for d>=6 across all 3 models"
+  }
+}

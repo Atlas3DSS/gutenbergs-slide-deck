@@ -1,0 +1,19 @@
+{
+  "study_id": "PVFT-LOCAL-TANGENT-BULLION-TELEPORT-01",
+  "version": "1.0",
+  "frozen_utc": "2026-12-20T20:47:00Z",
+  "certifies_zero_unknowns": false,
+  "objective": "Close Wall 1's 0.562 KB Local-Tangent Procrustes breakthrough by testing ZERO-SHOT 12-author Bullion flat-map teleportation STRICTLY INSIDE the shared k-dim local tangent (k in {8, 16, 32, 64, 128}) calibrated ONLY on the 15 disjoint non-CROSS12 global authors (zero overlap with the 12 teleported authors!) across 4 models / 3 families (Qwen3.5-0.8B, Meta Llama-3-3B, Qwen3.5-4B, Qwen2.5-7B).",
+  "design": {
+    "collar_calibration_authors": "15 strictly disjoint non-CROSS12 pre-1925 global authors (fit_anchors only)",
+    "zeroshot_teleport_authors": "12 strictly unseen CROSS12 cross-continental authors (ZERO overlap with collar calibration!)",
+    "models": ["qwen35_0p8b", "llama3_3b", "qwen35_4b", "qwen25_7b"],
+    "tangent_k_grid": [8, 16, 32, 64, 128],
+    "seed": 20261220
+  },
+  "gates": {
+    "LT1_tiny_core_zeroshot_12author_teleport": "At k <= 64 (INT4 Procrustes transition core <= 2.2 KB!), zero-shot Qwen3.5-4B <-> Meta Llama-3-3B Bullion flat-map teleportation achieves >= 11/12 author diagonal wins in BOTH directions",
+    "LT2_four_family_all_pairs_beats_chance_10x": "Across all 12 directed cross-family pairs among the 4 models at k=32 (0.562 KB core), mean zero-shot author diagonal accuracy >= 0.80 (>= 9.6x chance)",
+    "LT3_int4_quantization_core_lossless": "Quantizing the k x k Procrustes transition core to INT4 causes <= 1 author drop vs FP32 across all pairs"
+  }
+}
