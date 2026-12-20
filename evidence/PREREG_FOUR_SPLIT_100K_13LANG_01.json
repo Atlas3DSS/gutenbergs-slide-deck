@@ -1,0 +1,28 @@
+{
+  "study_id": "PVFT-FOUR-SPLIT-100K-13LANG-01",
+  "date_utc": "2026-12-20",
+  "origin_prior": "Owner directive (2026-12-20 11:24 PST) scaling PVFT-FOUR-SPLIT-FUZZ-HORIZON-01 (att-4dafad4d, 10/10 single-word subspaces <=4 on N=2,643 English) to N=100,100 real native-script contexts across 13 orthogonal human languages spanning 10 independent language families and 8 scripts to eliminate any small-N sample-starvation confound.",
+  "model": "Qwen3.5-4B (frozen BF16, /mnt/storage/models/Qwen3.5-4B, RTX PRO 6000 Blackwell)",
+  "corpus": "Open-licensed wikimedia/wikipedia (20231101.<lang>, CC-BY-SA-4.0) streamed across 13 orthogonal languages: en (Germanic/Latin), zh (Sino-Tibetan/Hanzi), ar (Afro-Asiatic/Arabic), hi (Indo-Aryan/Devanagari), ru (Slavic/Cyrillic), ja (Japonic/Kanji+Kana), ko (Koreanic/Hangul), tr (Turkic/Latin), sw (Niger-Congo-Bantu/Latin), fi (Uralic/Latin), vi (Austroasiatic/Latin), el (Hellenic/Greek), id (Austronesian/Latin).",
+  "scale": {
+    "n_languages": 13,
+    "n_concepts": 10,
+    "concepts": ["joy", "sorrow", "fear", "truth", "time", "pain", "mind", "light", "love", "nature"],
+    "target_per_lang_concept": 770,
+    "target_per_lang": 7700,
+    "target_total": 100100,
+    "split": "strict 50/50 article-disjoint FIT vs EVAL (50,050 FIT / 50,050 EVAL; 385/385 per lang x concept; 5,005/5,005 per concept)"
+  },
+  "metrics_tested": {
+    "d_fuzz": "Last contiguous depth where held-out marginal MSE reduction strictly exceeds 95th-percentile 200-permutation paired sign-flip fuzz floor.",
+    "d_knee_15pct": "Last depth where held-out marginal MSE reduction per split remains >= 15% of the depth-1 split gain (TLPQ diminishing-returns knee; separates structural geometry from asymptotic 1/sqrt(N) noise tails at N=100K).",
+    "d_min_mse": "Depth achieving global minimum held-out EVAL MSE."
+  },
+  "kill_gates": {
+    "L1_130_cell_single_subspace_horizon": "Across all 130 single-language x single-concept subspaces (N~770 each, depths d=0..7), test BOTH strict d_fuzz <= 4 AND TLPQ knee d_knee_15pct <= 4. PASS if median d_knee_15pct lies in [1, 4] AND >= 104/130 (80%) cells hit their TLPQ knee at d <= 4 (and report exact strict d_fuzz distribution honestly to distinguish small-N starvation from true geometry!).",
+    "L2_10k_per_concept_crosslingual_additivity": "Across the 10 universal concept subspaces (N~10,010 each pooled across 13 languages, 5,005/5,005 fit/eval, depths d=0..9), test whether the TLPQ knee d_knee_15pct stays bounded at <= 4+ceil(log2(13))=8 (specifically <= 6 for knee) AND depth d=9 shows diminishing-returns collapse (<15% of d=1 gain) on >= 8/10 concepts.",
+    "L3_13_orthogonal_languages_invariance": "Across all 13 orthogonal language families & 8 scripts (N~7,700 per language, depths d=0..8), non-English languages exhibit the same fractionalization knee within +/- 1 depth of English (|median(non-EN d_knee) - d_knee(EN)| <= 1.0) AND every language shows multi-dimensional effective rank >= 20.0.",
+    "L4_100k_global_manifold_knee_and_overfit_gap": "On the full N~100,100 pooled manifold (depths d=0..10, 1..1024 leaves), verify exact generalization gap progression and quantify exact d_fuzz, d_knee_15pct, and d_80pct_gain_capture (PASS if >= 80% of total 10-depth achievable held-out MSE gain is captured by depth d <= 7, i.e. within log2(13 langs)+~3.3 splits, with diminishing marginal return < 15% of d=1 by d=10)."
+  },
+  "certifies_zero_unknowns": false
+}
