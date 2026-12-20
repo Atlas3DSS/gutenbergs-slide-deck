@@ -23,7 +23,7 @@ Every module, CLI subcommand, and sealed JSON evidence file in this repository r
 
 - **Standalone local verification:** Run `python3 -B -W error -m unittest discover -s tests -p 'test_*.py' -v` and `sha256sum -c SHA256SUMS.txt`.
 - **Optional local inference (`atlas-ingine`):** Users pairing compact INT4 `o_proj` Bullion slides with native C++/CUDA serving can inspect [`Atlas3DSS/atlas-ingine`](https://github.com/Atlas3DSS/atlas-ingine); optional and independent of this toolkit.
-- **Optional multimodal & verification ecosystem (`omni` / Plato family):** Connects cleanly to [`Atlas3DSS/quotient-manifold-bridges`](https://github.com/Atlas3DSS/quotient-manifold-bridges) (formal prose-stripped mathematical sub-thesis), [`Atlas3DSS/platos-toolkit`](https://github.com/Atlas3DSS/platos-toolkit), [`Atlas3DSS/gutenbergs-manifold`](https://github.com/Atlas3DSS/gutenbergs-manifold), [`Atlas3DSS/monkey-fleas`](https://github.com/Atlas3DSS/monkey-fleas), [`Atlas3DSS/atlas-microfiche-fleas`](https://github.com/Atlas3DSS/atlas-microfiche-fleas), [`Atlas3DSS/enclosure-bullshit-tunnel`](https://github.com/Atlas3DSS/enclosure-bullshit-tunnel), and [`Atlas3DSS/atlas-stack-bench`](https://github.com/Atlas3DSS/atlas-stack-bench).
+- **Optional multimodal & verification ecosystem (`omni` / Plato family):** Connects cleanly to [`Atlas3DSS/atlas-verified-ledger`](https://github.com/Atlas3DSS/atlas-verified-ledger), [`Atlas3DSS/atlas-decision-966`](https://github.com/Atlas3DSS/atlas-decision-966), [`Atlas3DSS/atlas-omni-wallet`](https://github.com/Atlas3DSS/atlas-omni-wallet), [`Atlas3DSS/quotient-manifold-bridges`](https://github.com/Atlas3DSS/quotient-manifold-bridges) (formal prose-stripped mathematical sub-thesis), [`Atlas3DSS/platos-toolkit`](https://github.com/Atlas3DSS/platos-toolkit), [`Atlas3DSS/gutenbergs-manifold`](https://github.com/Atlas3DSS/gutenbergs-manifold), [`Atlas3DSS/monkey-fleas`](https://github.com/Atlas3DSS/monkey-fleas), [`Atlas3DSS/atlas-microfiche-fleas`](https://github.com/Atlas3DSS/atlas-microfiche-fleas), [`Atlas3DSS/enclosure-bullshit-tunnel`](https://github.com/Atlas3DSS/enclosure-bullshit-tunnel), and [`Atlas3DSS/atlas-stack-bench`](https://github.com/Atlas3DSS/atlas-stack-bench).
 
 ## Live-Silicon Falsification Results (`PVFT-GUTENBERGS-SLIDE-DECK-27GLOBAL-01`)
 
@@ -68,10 +68,10 @@ Frozen pre-registration ([PREREG_FOUR_SPLIT_100K_13LANG_01.json](evidence/PREREG
 
 Four follow-up pre-registered studies (bundled in [`evidence/`](evidence/) and formalized mathematically in [`Atlas3DSS/quotient-manifold-bridges`](https://github.com/Atlas3DSS/quotient-manifold-bridges)):
 
-1. **6-Model / 5-Architecture / 3-Lab 13-Language Universality (`PVFT-MULTISCALE-13LANG-FUZZ-UNIVERSALITY-01`, `att-d13c0520`, [vault](evidence/pvft_multiscale_13lang_fuzz_universality_01_results.json)):** On exact SHA-256-pinned `51,962` Wikipedia sentences across 13 orthogonal languages (10 families, 8 scripts), **all `6/6` models** (`Qwen3.5-0.8B`, `Llama-3-3B`, `Qwen3.5-4B`, `Qwen2.5-7B`, `Gemma-4-E4B`, `Qwen3-8B`) passed single-cell scaling (`U1`) and 13-language invariance (`U2`), peaked in global marginal gain at **exact `d = 4`**, and doubled `2^d / N` overfit gap for `d >= 6`, with a clean **1-bit scale shift** in the leaf floor (`n_0 = 12.5` for `0.75B-4.21B`, `n_0 = 25.0` for `7.62B-8.19B`).
-2. **3-Family Anti-Vulcan Replication (`PVFT-ANTIVULCAN-MULTIARCH-01`, `att-7faaebf2`, [vault](evidence/pvft_antivulcan_multiarch_01_results.json)):** Replicated `FS3` (`10/10 <= 4`, `median = 3.0`) and `FS4` (`12/12` base, `12/12` vs averaged flat slide, `12/12` diagonal) on both Meta `Llama-3-3B` (`96.03 KB` INT4: `+0.06856` own vs `+0.03699` avg vs `+0.02155` off) and `Qwen2.5-7B` (`112.03 KB` INT4: `+0.07909` vs `+0.04857` vs `+0.03816`). Combined with `Qwen3.5-4B`: **`30/30` single-word horizons `<= 4` (`med = 3.0`) and `36/36` diagonal wins across 3 independent model families.**
-3. **Honest Global Cross-Family Collar Falsification (`PVFT-CROSS-FAMILY-COLLAR-MOLT-BOLT-01`, `att-cd293667`, `0/4` `FLOP`, [vault](evidence/pvft_cross_family_collar_molt_bolt_01_results.json)):** Global Wikipedia Ridge collars capped cosine at `0.22-0.38` (non-isometry); `r=128` (`357 KB`) dropped to `66.7%`, `r=512` (`1.41 MB`) reached `83.3%`, and blind `15%`-norm residual injection before `Llama-3-3B` `lm_head` beat frozen base `0/12`.
-4. **`2.125 KB` Local-Tangent `O(k)` Procrustes Cross-Family Teleport (`PVFT-LOCAL-TANGENT-BULLION-TELEPORT-01`, `att-6ff712f3`, `2/3 PASS`, [vault](evidence/pvft_local_tangent_bullion_teleport_01_results.json)):** Calibrated strictly on 15 disjoint authors and evaluated zero-shot on 12 unseen global authors across all 12 directed pairs among `Qwen3.5-0.8B <-> Llama-3-3B <-> Qwen3.5-4B <-> Qwen2.5-7B`: `k=32` (`0.562 KB` INT4 core) hit `93.06%`; **`k=64` (`2.125 KB` INT4 core) hit `97.92%` (`141/144`, `12/12` both ways `q4<->l3`, `max_int4_drop = 0`)**: `665x` smaller and `+14.6 pp` higher than the `1.41 MB` global collar (`LT3` literal `FLOP` only at `k=16` drop=2).
+1. **6-Model / 5-Architecture / 3-Lab 13-Language Universality (`PVFT-MULTISCALE-13LANG-FUZZ-UNIVERSALITY-01`, `att-d13c0520`, [prereg](evidence/PREREG_MULTISCALE_13LANG_FUZZ_UNIVERSALITY_01.json), [vault](evidence/pvft_multiscale_13lang_fuzz_universality_01_results.json)):** On exact SHA-256-pinned `51,962` Wikipedia sentences across 13 orthogonal languages (10 families, 8 scripts), **all `6/6` models** (`Qwen3.5-0.8B`, `Llama-3-3B`, `Qwen3.5-4B`, `Qwen2.5-7B`, `Gemma-4-E4B`, `Qwen3-8B`) passed single-cell scaling (`U1`) and 13-language invariance (`U2`), peaked in global marginal gain at **exact `d = 4`**, and doubled `2^d / N` overfit gap for `d >= 6`, with a clean **1-bit scale shift** in the leaf floor (`n_0 = 12.5` for `0.75B-4.21B`, `n_0 = 25.0` for `7.62B-8.19B`).
+2. **3-Family Anti-Vulcan Replication (`PVFT-ANTIVULCAN-MULTIARCH-01`, `att-7faaebf2`, [prereg](evidence/PREREG_ANTIVULCAN_MULTIARCH_01.json), [vault](evidence/pvft_antivulcan_multiarch_01_results.json)):** Replicated `FS3` (`10/10 <= 4`, `median = 3.0`) and `FS4` (`12/12` base, `12/12` vs averaged flat slide, `12/12` diagonal) on both Meta `Llama-3-3B` (`96.03 KB` INT4: `+0.06856` own vs `+0.03699` avg vs `+0.02155` off) and `Qwen2.5-7B` (`112.03 KB` INT4: `+0.07909` vs `+0.04857` vs `+0.03816`). Combined with `Qwen3.5-4B`: **`30/30` single-word horizons `<= 4` (`med = 3.0`) and `36/36` diagonal wins across 3 independent model families.**
+3. **Honest Global Cross-Family Collar Falsification (`PVFT-CROSS-FAMILY-COLLAR-MOLT-BOLT-01`, `att-cd293667`, `0/4` `FLOP`, [prereg](evidence/PREREG_CROSS_FAMILY_COLLAR_MOLT_BOLT_01.json), [vault](evidence/pvft_cross_family_collar_molt_bolt_01_results.json)):** Global Wikipedia Ridge collars capped cosine at `0.22-0.38` (non-isometry); `r=128` (`357 KB`) dropped to `66.7%`, `r=512` (`1.41 MB`) reached `83.3%`, and blind `15%`-norm residual injection before `Llama-3-3B` `lm_head` beat frozen base `0/12`.
+4. **`2.125 KB` Local-Tangent `O(k)` Procrustes Cross-Family Teleport (`PVFT-LOCAL-TANGENT-BULLION-TELEPORT-01`, `att-6ff712f3`, `2/3 PASS`, [prereg](evidence/PREREG_LOCAL_TANGENT_BULLION_TELEPORT_01.json), [vault](evidence/pvft_local_tangent_bullion_teleport_01_results.json)):** Calibrated strictly on 15 disjoint authors and evaluated zero-shot on 12 unseen global authors across all 12 directed pairs among `Qwen3.5-0.8B <-> Llama-3-3B <-> Qwen3.5-4B <-> Qwen2.5-7B`: `k=32` (`0.562 KB` INT4 core) hit `93.06%`; **`k=64` (`2.125 KB` INT4 core) hit `97.92%` (`141/144`, `12/12` both ways `q4<->l3`, `max_int4_drop = 0`)**: `665x` smaller and `+14.6 pp` higher than the `1.41 MB` global collar (`LT3` literal `FLOP` only at `k=16` drop=2).
 
 ## Engineering Specification & Reproducibility
 
@@ -83,20 +83,20 @@ Four follow-up pre-registered studies (bundled in [`evidence/`](evidence/) and f
 ### Data Provenance & Known Limitations
 
 - All 27 bundled voices ([corpus.py](gutenbergs_slide_deck/corpus.py)) are pre-1925 US Public Domain works from Project Gutenberg (`source_sha256` pinned for every book in [pvft_gutenbergs_slide_deck_27global_01_results.json](evidence/pvft_gutenbergs_slide_deck_27global_01_results.json)). Living authors, post-1924 estates (such as Alan Watts d.1973 and Timothy Leary d.1996), and restricted Indigenous ceremonial corpora are strictly excluded by `verify_public_domain_entry`.
-- Non-English classics in the 27-book pilot are read through pre-1925 public-domain English translations (e.g., Legge 1891/1893, Max Muller 1879), so measured coordinates reflect both source tradition and translator register. Native-script multilingual editions remain future work.
+- Non-English classics in the 27-book literary catalog are read through pre-1925 public-domain English translations (e.g., Legge 1891/1893, Max Muller 1879), so those 27-book coordinates reflect both source tradition and translator register. Native-script editions for the 27-book literary catalog remain future work (while the follow-up `100K` and `6`-model universality studies above already evaluate native-script `CC-BY-SA-4.0` Wikipedia sentences across 13 orthogonal languages, 10 families, and 8 scripts).
 - Single-token linear probing (`GSD1`) captures a `6x-7x` multi-dimensional signal over 1-D scalars (`p=0.002`) but does not linearly separate 27 authors above 55%; sequence-level `o_proj` Bullion slides (`GSD2`) provide the full `12/12` separation.
 
 ### Step-by-Step How to Install & Reproduce
 
-1. Clone the repository and verify sealed checksums:
+1. Clone the repository and verify sealed checksums (`28` hashed files; `29` tracked total):
 
    ```bash
    git clone https://github.com/Atlas3DSS/gutenbergs-slide-deck.git
    cd gutenbergs-slide-deck
-   sha256sum -c SHA256SUMS.txt
+   sha256sum --strict -c SHA256SUMS.txt
    ```
 
-2. Run the complete offline unit test suite (zero third-party dependencies):
+2. Run the complete `10`-test offline unit test suite (zero third-party dependencies):
 
    ```bash
    python3 -B -W error -m unittest discover -s tests -p 'test_*.py' -v
@@ -120,7 +120,7 @@ Four follow-up pre-registered studies (bundled in [`evidence/`](evidence/) and f
 - [gutenbergs_slide_deck/tlpq.py](gutenbergs_slide_deck/tlpq.py): TLPQ rank-knee analyzer and budget-aware preset dial selector (`compact`, `efficiency_knee`, `max_fidelity`).
 - [gutenbergs_slide_deck/slides.py](gutenbergs_slide_deck/slides.py): Grouped symmetric INT4 Bullion packer/unpacker with SHA-256 tamper guard, slide walker, geodesic interpolator, and Monkey Graph builder.
 - [gutenbergs_slide_deck/cli.py](gutenbergs_slide_deck/cli.py): Offline CLI entry point (`audit-pd`, `priors`, `knee`, `walk`, `graph`).
-- [evidence/](evidence/): Immutable `0444` pre-registration, 32-D 27-human coordinates, and full live-silicon results JSON.
+- [evidence/](evidence/): `7` frozen pre-registrations (`PREREG_*.json`), `7` live-silicon result vaults (`pvft_*_results.json`), and [`global27_sparse_prior_coords_32d.json`](evidence/global27_sparse_prior_coords_32d.json) (`15` JSON files total, `7/7` `prereg_sha256` pins verified).
 
 ## What We Cannot Say
 
