@@ -1,0 +1,71 @@
+{
+  "schema": "atlas_pvf_world_sealed_vault_addendum/v1",
+  "repo": "gutenbergs-slide-deck",
+  "certifies_zero_unknowns": false,
+  "sealed_vault_policy": "All JSON files inside evidence/ are read-only (mode 0444) frozen pre-registrations and live-silicon vaults. Their bytes are preserved unmodified to maintain cryptographic prereg_sha256 and SHA256SUMS.txt provenance.",
+  "active_intervention_policy": {
+    "max_active_params_b": 4.0,
+    "toggle_off_required_for_active_interventions": true,
+    "toggle_off_max_abs_diff_tolerance": 0.0,
+    "fail_closed_guard": "gutenbergs_slide_deck.slides.enforce_active_intervention_policy",
+    "archived_exceeds_4b_entries": [
+      {
+        "file": "evidence/PREREG_ANTIVULCAN_MULTIARCH_01.json",
+        "sha256": "a25f2cb2b2b045e16b64ea14ad4363eec965ecc910e455d1b90c618d1b050537",
+        "arm": "qwen25_7b",
+        "model": "Qwen/Qwen2.5-7B-Instruct",
+        "params_b": 7.6,
+        "policy_status": "archived_pre_4b_cap_historical_only",
+        "active_deployment_claim": false,
+        "toggle_off_parity_status": "unverified_archived_exceeds_4b_cap"
+      },
+      {
+        "file": "evidence/pvft_antivulcan_multiarch_01_results.json",
+        "sha256": "cf85ba592806f37a7a2b36fd5a089397cf45e94986f6a244dc8acb7256749c95",
+        "arm": "qwen25_7b",
+        "model": "Qwen/Qwen2.5-7B-Instruct",
+        "params_b": 7.6,
+        "policy_status": "archived_pre_4b_cap_historical_only",
+        "active_deployment_claim": false,
+        "toggle_off_parity_status": "unverified_archived_exceeds_4b_cap",
+        "note": "Historical pre-<=4B-cap replication record preserved without deletion; carries no active deployment or Toggle-OFF=0.0 claim."
+      }
+    ]
+  },
+  "immutable_host_string_provenance": [
+    {
+      "file": "evidence/PREREG_FOUR_SPLIT_100K_13LANG_01.json",
+      "line": 5,
+      "sha256": "4288d2f49bec8cb8cb043491918f6481c52ed8feb71377eda98e5c11011ba30b",
+      "archived_string_class": "legacy_host_mount_path_in_frozen_0444_vault",
+      "canonical_model_id": "Qwen/Qwen3.5-4B",
+      "portable_env_var": "$MODEL_DIR/Qwen3.5-4B",
+      "hardware": "RTX PRO 6000 Blackwell (frozen BF16)"
+    },
+    {
+      "file": "evidence/PREREG_GUTENBERGS_SLIDE_DECK_27GLOBAL_01.json",
+      "line": 12,
+      "sha256": "dd2e74ac37cbc6e7da9950e4d36089f58154a60bbd271ed6fd392dce309f1c67",
+      "archived_string_class": "legacy_host_mount_path_and_internal_hostname_in_frozen_0444_vault",
+      "canonical_model_id": "Qwen/Qwen3.5-4B",
+      "portable_env_var": "$MODEL_DIR/Qwen3.5-4B",
+      "hardware": "Tesla V100-PCIE-32GB (frozen FP16)"
+    },
+    {
+      "file": "evidence/PREREG_MULTISCALE_13LANG_FUZZ_UNIVERSALITY_01.json",
+      "line": 6,
+      "sha256": "f6a280b446f8e3b8c1cd30f9c549ab26184bf52f642f9d370c5319d33f8c1d7d",
+      "archived_string_class": "legacy_internal_hostname_in_frozen_0444_vault",
+      "canonical_hardware_label": "Tesla V100-PCIE-32GB GPUs"
+    }
+  ],
+  "terminology_addendum": [
+    {
+      "file": "evidence/PREREG_LOCAL_TANGENT_BULLION_TELEPORT_01.json",
+      "line": 6,
+      "sha256": "a6fabebb60d8cf8e00fe3b1618c5005e4256277e223c0e923be20bf75e003cd3",
+      "archived_wording": "breakthrough",
+      "neutral_phrasing": "measurement (0.562 KB k=32 / 2.125 KB k=64 local-tangent Procrustes core on 12 unseen authors; separate GH3 OOD anchor swap dropped to 65.28%)"
+    }
+  ]
+}

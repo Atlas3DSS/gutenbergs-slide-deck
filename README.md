@@ -72,7 +72,7 @@ Frozen pre-registration ([PREREG_FOUR_SPLIT_100K_13LANG_01.json](evidence/PREREG
 Four follow-up pre-registered studies (bundled in [`evidence/`](evidence/) and formalized mathematically in [`Atlas3DSS/quotient-manifold-bridges`](https://github.com/Atlas3DSS/quotient-manifold-bridges)):
 
 1. **6-Model / 5-Architecture / 3-Lab 13-Language Comparison (`PVFT-MULTISCALE-13LANG-FUZZ-UNIVERSALITY-01`, `att-d13c0520`, [prereg](evidence/PREREG_MULTISCALE_13LANG_FUZZ_UNIVERSALITY_01.json), [vault](evidence/pvft_multiscale_13lang_fuzz_universality_01_results.json)):** On exact SHA-256-pinned `51,962` Wikipedia sentences across 13 languages (10 families, 8 scripts), **all `6/6` models** (`Qwen3.5-0.8B`, `Llama-3-3B`, `Qwen3.5-4B`, `Qwen2.5-7B`, `Gemma-4-E4B`, `Qwen3-8B`) passed single-cell scaling (`U1`) and 13-language invariance (`U2`), peaked in global marginal gain at **exact `d = 4`**, and gave fitted leaf counts of `12.5` or `25.0`. U3 failed on Qwen3.5-0.8B and Gemma-4-E4B.
-2. **3-Family Anti-Vulcan Replication (`PVFT-ANTIVULCAN-MULTIARCH-01`, `att-7faaebf2`, [prereg](evidence/PREREG_ANTIVULCAN_MULTIARCH_01.json), [vault](evidence/pvft_antivulcan_multiarch_01_results.json)):** Replicated `FS3` (`10/10 <= 4`, `median = 3.0`) and `FS4` (`12/12` base, `12/12` vs averaged flat slide, `12/12` diagonal) on both Meta `Llama-3-3B` (`96.03 KB` INT4: `+0.06856` own vs `+0.03699` avg vs `+0.02155` off) and `Qwen2.5-7B` (`112.03 KB` INT4: `+0.07909` vs `+0.04857` vs `+0.03816`). Combined with `Qwen3.5-4B`: **`30/30` single-word horizons `<= 4` (`med = 3.0`) and `36/36` diagonal wins across 3 independent model families.**
+2. **Multi-Arch Anti-Vulcan Replication (`PVFT-ANTIVULCAN-MULTIARCH-01`, `att-7faaebf2`, [prereg](evidence/PREREG_ANTIVULCAN_MULTIARCH_01.json), [vault](evidence/pvft_antivulcan_multiarch_01_results.json)):** Within the active `<= 4B` scope, replicated `FS3` (`10/10 <= 4`, `median = 3.0`) and `FS4` (`12/12` base, `12/12` vs averaged flat slide, `12/12` diagonal) on Meta `Llama-3-3B` (`96.03 KB` INT4: `+0.06856` own vs `+0.03699` avg vs `+0.02155` off), combining with `Qwen3.5-4B` for `20/20` single-word horizons `<= 4` (`med = 3.0`) and `24/24` active `<= 4B` diagonal wins. *(Archived pre-`<=4B`-cap historical entry, preserved read-only without deletion and carrying no active deployment or `Toggle-OFF = 0.0` claim: `Qwen2.5-7B` `7.6B`, `112.03 KB` INT4 `+0.07909` own vs `+0.04857` avg vs `+0.03816` off; see [EVIDENCE_PROVENANCE_ADDENDUM.json](EVIDENCE_PROVENANCE_ADDENDUM.json).)*
 3. **Honest Global Cross-Family Collar Falsification (`PVFT-CROSS-FAMILY-COLLAR-MOLT-BOLT-01`, `att-cd293667`, `0/4` `FLOP`, [prereg](evidence/PREREG_CROSS_FAMILY_COLLAR_MOLT_BOLT_01.json), [vault](evidence/pvft_cross_family_collar_molt_bolt_01_results.json)):** Qwen3.5-4B to Llama-3-3B mean Wikipedia cosine was `0.43764`. For the INT4 author task, `r=128` (`357 KB`) dropped to `66.7%`, `r=512` (`1.41 MB`) reached `83.3%`, and blind `15%`-norm residual injection before `Llama-3-3B` `lm_head` beat frozen base `0/12`.
 4. **`2.125 KB` Local-Tangent `O(k)` Procrustes Cross-Family Teleport (`PVFT-LOCAL-TANGENT-BULLION-TELEPORT-01`, `att-6ff712f3`, `2/3 PASS`, [prereg](evidence/PREREG_LOCAL_TANGENT_BULLION_TELEPORT_01.json), [vault](evidence/pvft_local_tangent_bullion_teleport_01_results.json)):** Calibrated strictly on 15 disjoint authors and evaluated zero-shot on 12 unseen global authors across all 12 directed pairs among `Qwen3.5-0.8B <-> Llama-3-3B <-> Qwen3.5-4B <-> Qwen2.5-7B`: `k=32` (`0.562 KB` INT4 core) hit `93.06%`; **`k=64` (`2.125 KB` INT4 core) hit `97.92%` (`141/144`, `12/12` both ways `q4<->l3`, `max_int4_drop = 0`)**. The core size omits both bases. LT3 failed at `k=16` with two lost wins. The [separate GH3 study](https://github.com/Atlas3DSS/local-tangent-procrustes-hub) reached only `65.28%` after changing the words.
 
@@ -81,7 +81,12 @@ Four follow-up pre-registered studies (bundled in [`evidence/`](evidence/) and f
 ### Target System & Hardware
 
 - **Offline library, CLI, and test suite:** POSIX, Linux, or macOS with Python `3.10+` (verified on Python `3.12`), CPU-only, zero GPU, zero network access, zero third-party packages ([pyproject.toml](pyproject.toml), [requirements.txt](requirements.txt)).
-- **Optional live-silicon GPU refit:** Any CUDA GPU with `>= 16 GiB` VRAM, PyTorch `>= 2.4`, Transformers `>= 4.46`, and frozen `Qwen3.5-4B` weights (tested on Tesla V100-PCIE-32GB FP16 with `torch.backends.cudnn.enabled = False` on `cc < 8` to avoid SM70 FP16 depthwise `F.conv1d` engine errors).
+- **Optional live-silicon GPU refit:** Any CUDA GPU with `>= 16 GiB` VRAM, PyTorch `>= 2.4`, Transformers `>= 4.46`, and frozen `<= 4B` open weights (e.g., `Qwen/Qwen3.5-4B` loaded from `$MODEL_DIR/Qwen3.5-4B` or Hugging Face Hub; tested on Tesla V100-PCIE-32GB FP16 with `torch.backends.cudnn.enabled = False` on `cc < 8` to avoid SM70 FP16 depthwise `F.conv1d` engine errors).
+
+### Sealed Vault Provenance & Active Intervention Policy
+
+- **Immutable `0444` sealed vaults:** Every JSON file under [`evidence/`](evidence/) is stored read-only (`0444`) and left byte-identical so all `prereg_sha256` pins and `SHA256SUMS.txt` hashes remain verifiable. Three frozen historical pre-registrations contain original machine mount/hostname labels from capture time (`PREREG_FOUR_SPLIT_100K_13LANG_01.json:5`, `PREREG_GUTENBERGS_SLIDE_DECK_27GLOBAL_01.json:12`, `PREREG_MULTISCALE_13LANG_FUZZ_UNIVERSALITY_01.json:6`), and `PREREG_LOCAL_TANGENT_BULLION_TELEPORT_01.json:6` contains the informal word `"breakthrough"`; canonical portable identifiers (`Qwen/Qwen3.5-4B`, `$MODEL_DIR`, `Tesla V100-PCIE-32GB`) and neutral factual phrasing are recorded in [EVIDENCE_PROVENANCE_ADDENDUM.json](EVIDENCE_PROVENANCE_ADDENDUM.json) without altering immutable bytes.
+- **Strict `<= 4B` & `Toggle-OFF = 0.0` policy guard:** Active `o_proj` INT4 Bullion slide interventions are strictly limited to `<= 4B` models with verified `Toggle-OFF = 0.0` reversibility, enforced fail-closed by `enforce_active_intervention_policy()` in [gutenbergs_slide_deck/slides.py](gutenbergs_slide_deck/slides.py). The `7.6B` `qwen25_7b` arm inside the frozen `PREREG_ANTIVULCAN_MULTIARCH_01.json` and `pvft_antivulcan_multiarch_01_results.json` vaults is quarantined as an archived pre-`<=4B`-cap historical measurement with no active deployment or `Toggle-OFF = 0.0` claim.
 
 ### Data Provenance & Known Limitations
 
@@ -91,7 +96,7 @@ Four follow-up pre-registered studies (bundled in [`evidence/`](evidence/) and f
 
 ### Step-by-Step How to Install & Reproduce
 
-1. Clone the repository and verify sealed checksums (`28` hashed files; `29` tracked total):
+1. Clone the repository and verify sealed checksums (`29` hashed files; `30` tracked total):
 
    ```bash
    git clone https://github.com/Atlas3DSS/gutenbergs-slide-deck.git
@@ -123,10 +128,10 @@ Four follow-up pre-registered studies (bundled in [`evidence/`](evidence/) and f
 - [gutenbergs_slide_deck/tlpq.py](gutenbergs_slide_deck/tlpq.py): TLPQ rank-knee analyzer and budget-aware preset dial selector (`compact`, `efficiency_knee`, `max_fidelity`).
 - [gutenbergs_slide_deck/slides.py](gutenbergs_slide_deck/slides.py): Grouped symmetric INT4 Bullion packer/unpacker with SHA-256 tamper guard, slide walker, geodesic interpolator, and Monkey Graph builder.
 - [gutenbergs_slide_deck/cli.py](gutenbergs_slide_deck/cli.py): Offline CLI entry point (`audit-pd`, `priors`, `knee`, `walk`, `graph`).
-- [evidence/](evidence/): `7` frozen pre-registrations (`PREREG_*.json`), `7` live-silicon result vaults (`pvft_*_results.json`), and [`global27_sparse_prior_coords_32d.json`](evidence/global27_sparse_prior_coords_32d.json) (`15` JSON files total, `7/7` `prereg_sha256` pins verified).
+- [evidence/](evidence/): `7` frozen pre-registrations (`PREREG_*.json`), `7` live-silicon result vaults (`pvft_*_results.json`), and [`global27_sparse_prior_coords_32d.json`](evidence/global27_sparse_prior_coords_32d.json) (`15` read-only `0444` JSON files total, `7/7` `prereg_sha256` pins verified; provenance and historical `>4B` quarantine documented in [EVIDENCE_PROVENANCE_ADDENDUM.json](EVIDENCE_PROVENANCE_ADDENDUM.json)).
 
 ## What We Cannot Say
 
-GSD1 missed its `55%` threshold. GSD4 missed `22/27` wins. GSD2 and GSD3 cannot separate translator style from source language.
+GSD1 missed its `55%` threshold. GSD4 missed `22/27` wins. GSD2 and GSD3 cannot separate translator style from source language. The archived `7.6B` `qwen25_7b` entry in `pvft_antivulcan_multiarch_01_results.json` exceeds the active `<= 4B` intervention cap and carries no active `Toggle-OFF = 0.0` deployment claim.
 
 - `certifies_zero_unknowns: false`

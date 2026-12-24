@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import ast
 import contextlib
+import hashlib
 import io
 import json
 import pathlib
@@ -17,6 +18,7 @@ from gutenbergs_slide_deck import (
     build_monkey_graph,
     build_multi_prior_atlas,
     detect_tlpq_knee,
+    enforce_active_intervention_policy,
     harvest_author,
     pack_int4_symmetric,
     select_preset_dial,
@@ -187,6 +189,38 @@ class TestTlpqKneeAndEvidence(unittest.TestCase):
                 0,
             )
             self.assertEqual(cli_main(["graph", "--top-k", "2"]), 0)
+
+    def test_active_intervention_policy_and_sealed_addendum(self) -> None:
+        """Verify <=4B Toggle-OFF=0.0 fail-closed guard and sealed addendum."""
+        ok = enforce_active_intervention_policy(
+            params_b=4.0, toggle_off_max_abs_diff=0.0
+        )
+        self.assertTrue(ok["allowed"])
+        self.assertFalse(ok["certifies_zero_unknowns"])
+        with self.assertRaises(ValueError):
+            enforce_active_intervention_policy(
+                params_b=7.6, toggle_off_max_abs_diff=0.0
+            )
+        with self.assertRaises(ValueError):
+            enforce_active_intervention_policy(
+                params_b=3.0, toggle_off_max_abs_diff=None
+            )
+        with self.assertRaises(ValueError):
+            enforce_active_intervention_policy(
+                params_b=3.0, toggle_off_max_abs_diff=1e-6
+            )
+
+        addendum_path = ROOT / "EVIDENCE_PROVENANCE_ADDENDUM.json"
+        addendum = json.loads(addendum_path.read_text(encoding="utf-8"))
+        self.assertFalse(addendum["certifies_zero_unknowns"])
+        for entry in (
+            addendum["active_intervention_policy"]["archived_exceeds_4b_entries"]
+            + addendum["immutable_host_string_provenance"]
+            + addendum["terminology_addendum"]
+        ):
+            fp = ROOT / entry["file"]
+            actual = hashlib.sha256(fp.read_bytes()).hexdigest()
+            self.assertEqual(actual, entry["sha256"], msg=entry["file"])
 
     def test_repo_hygiene_and_pep257(self) -> None:
         """Verify zero local paths, zero dial slang, and docstrings."""

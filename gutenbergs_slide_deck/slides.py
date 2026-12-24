@@ -54,6 +54,40 @@ MONKEY_GRAPH_SISTER_REPOS: tuple[dict[str, str], ...] = (
 )
 
 
+MAX_ACTIVE_INTERVENTION_PARAMS_B: float = 4.0
+
+
+def enforce_active_intervention_policy(
+    params_b: float,
+    toggle_off_max_abs_diff: float | None = None,
+    max_active_params_b: float = MAX_ACTIVE_INTERVENTION_PARAMS_B,
+) -> dict[str, object]:
+    """Fail closed on >4B active interventions or missing Toggle-OFF=0.0 parity."""
+    if params_b <= 0.0:
+        raise ValueError("params_b must be strictly positive.")
+    if params_b > max_active_params_b:
+        raise ValueError(
+            f"Active intervention blocked: {params_b}B exceeds "
+            f"<= {max_active_params_b}B policy cap."
+        )
+    if toggle_off_max_abs_diff is None:
+        raise ValueError(
+            "Active intervention blocked: Toggle-OFF=0.0 parity measurement is required."
+        )
+    if float(toggle_off_max_abs_diff) != 0.0:
+        raise ValueError(
+            f"Active intervention blocked: Toggle-OFF max_abs_diff="
+            f"{toggle_off_max_abs_diff} != 0.0."
+        )
+    return {
+        "allowed": True,
+        "params_b": float(params_b),
+        "max_active_params_b": float(max_active_params_b),
+        "toggle_off_max_abs_diff": 0.0,
+        "certifies_zero_unknowns": False,
+    }
+
+
 def pack_int4_symmetric(
     values: Sequence[float],
     group_size: int = 64,

@@ -22,10 +22,12 @@ from .priors import (
     shannon_effective_rank,
 )
 from .slides import (
+    MAX_ACTIVE_INTERVENTION_PARAMS_B,
     MONKEY_GRAPH_SISTER_REPOS,
     BullionSlide,
     SlideDeckWalker,
     build_monkey_graph,
+    enforce_active_intervention_policy,
     pack_int4_symmetric,
     unpack_int4_symmetric,
 )
@@ -42,6 +44,7 @@ __all__ = [
     "CROSS12_KEYS",
     "EXCLUDED_IN_COPYRIGHT_ESTATES",
     "BullionSlide",
+    "MAX_ACTIVE_INTERVENTION_PARAMS_B",
     "MONKEY_GRAPH_SISTER_REPOS",
     "MultiPriorAtlas",
     "PresetDial",
@@ -50,6 +53,7 @@ __all__ = [
     "build_monkey_graph",
     "build_multi_prior_atlas",
     "detect_tlpq_knee",
+    "enforce_active_intervention_policy",
     "harvest_author",
     "pack_int4_symmetric",
     "select_preset_dial",
