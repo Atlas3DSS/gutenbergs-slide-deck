@@ -1,0 +1,119 @@
+{
+  "schema": "atlas_phase2_substrate_decomposition/v1",
+  "repo": "gutenbergs-slide-deck",
+  "phase": "t1_to_t2",
+  "status": "ALREADY_MINIMAL_ATOMIC",
+  "certifies_zero_unknowns": false,
+  "t1_commit_sha": "923e79f",
+  "sealed_files_untouched": {
+    "mode": "0444",
+    "count": 15,
+    "directory": "evidence/"
+  },
+  "runtime_neural_tier_t3": {
+    "present_in_repo_code": false,
+    "toggle_off_max_abs_diff": 0.0,
+    "notes": "Core package (corpus, priors, tlpq, slides, cli) has dependencies=[] in pyproject.toml and zero neural weights or ML imports. enforce_active_intervention_policy enforces the <=4B cap and Toggle-OFF=0.0 parity fail-closed at T0_VL_EXACT."
+  },
+  "atomic_floor_evidence": {
+    "third_party_dependencies": 0,
+    "py_files": 7,
+    "raw_loc": 1427,
+    "stripped_loc": 647,
+    "t0_exact_dup_funcs": 0,
+    "t1_alpha_dup_funcs": 0,
+    "priors_cli_rss_kib": 19456,
+    "priors_cli_wall_s": 0.05,
+    "graph_cli_rss_kib": 19712,
+    "graph_cli_wall_s": 0.05,
+    "unittest_passed": 11,
+    "unittest_wall_s": 0.18,
+    "rationale": "All 4 atomic tools (corpus.py, priors.py, tlpq.py, slides.py) plus cli.py run purely on Python 3.10+ stdlib with 0 duplicate functions, 0 third-party dependencies, and ~19 MiB / 0.05 s interpreter-floor CLI cost."
+  },
+  "pushdowns_executed": [],
+  "modules": {
+    "gutenbergs_slide_deck/__init__.py": {
+      "tier": "T0_VL_EXACT",
+      "substrate": "Pure Python stdlib re-export table",
+      "functions": {}
+    },
+    "gutenbergs_slide_deck/corpus.py": {
+      "tier": "T1_NGRAM_LUT",
+      "substrate": "Pure Python stdlib static 27-book pre-1925 PD catalog, estate blocklist guard, regex boilerplate stripper, and SHA-256 60/40 harvester",
+      "functions": {
+        "verify_public_domain_entry": "T0_VL_EXACT",
+        "strip_gutenberg": "T1_NGRAM_LUT",
+        "harvest_author": "T1_NGRAM_LUT"
+      }
+    },
+    "gutenbergs_slide_deck/priors.py": {
+      "tier": "T2_LOW_LEVEL_KERNEL",
+      "substrate": "Pure Python stdlib 32D vector algebra, cosine search, leave-one-out MSE audit, and Shannon effective rank",
+      "functions": {
+        "_mean_vector": "T2_LOW_LEVEL_KERNEL",
+        "_l2_sq": "T2_LOW_LEVEL_KERNEL",
+        "_cosine": "T2_LOW_LEVEL_KERNEL",
+        "shannon_effective_rank": "T2_LOW_LEVEL_KERNEL",
+        "MultiPriorAtlas.list_priors": "T0_VL_EXACT",
+        "MultiPriorAtlas.get_prior": "T0_VL_EXACT",
+        "MultiPriorAtlas.compose_custom_prior": "T2_LOW_LEVEL_KERNEL",
+        "MultiPriorAtlas.residual_from_prior": "T2_LOW_LEVEL_KERNEL",
+        "MultiPriorAtlas.nearest_authors": "T2_LOW_LEVEL_KERNEL",
+        "MultiPriorAtlas.audit_multi_prior_advantage": "T2_LOW_LEVEL_KERNEL",
+        "build_multi_prior_atlas": "T2_LOW_LEVEL_KERNEL"
+      }
+    },
+    "gutenbergs_slide_deck/slides.py": {
+      "tier": "T2_LOW_LEVEL_KERNEL",
+      "substrate": "Pure Python stdlib grouped symmetric INT4 nibble packer/unpacker with SHA-256 tamper guard, <=4B Toggle-OFF=0.0 gate, and Monkey Graph builder",
+      "functions": {
+        "enforce_active_intervention_policy": "T0_VL_EXACT",
+        "pack_int4_symmetric": "T2_LOW_LEVEL_KERNEL",
+        "unpack_int4_symmetric": "T0_VL_EXACT",
+        "BullionSlide.to_json": "T0_VL_EXACT",
+        "SlideDeckWalker.__init__": "T2_LOW_LEVEL_KERNEL",
+        "SlideDeckWalker.walk_neighbors": "T2_LOW_LEVEL_KERNEL",
+        "SlideDeckWalker.slide_interpolate": "T2_LOW_LEVEL_KERNEL",
+        "SlideDeckWalker.pack_author_slide": "T2_LOW_LEVEL_KERNEL",
+        "build_monkey_graph": "T2_LOW_LEVEL_KERNEL"
+      }
+    },
+    "gutenbergs_slide_deck/tlpq.py": {
+      "tier": "T2_LOW_LEVEL_KERNEL",
+      "substrate": "Pure Python stdlib Pareto marginal gain-per-10KB knee detector and KB-budget dial selector",
+      "functions": {
+        "_parse_points": "T2_LOW_LEVEL_KERNEL",
+        "detect_tlpq_knee": "T2_LOW_LEVEL_KERNEL",
+        "select_preset_dial": "T0_VL_EXACT"
+      }
+    },
+    "gutenbergs_slide_deck/cli.py": {
+      "tier": "T2_LOW_LEVEL_KERNEL",
+      "substrate": "Pure Python stdlib argparse CLI",
+      "functions": {
+        "_default_evidence_dir": "T0_VL_EXACT",
+        "_load_json": "T0_VL_EXACT",
+        "main": "T2_LOW_LEVEL_KERNEL"
+      }
+    },
+    "tests/test_slide_deck.py": {
+      "tier": "T0_VL_EXACT",
+      "substrate": "Pure Python stdlib deterministic unittest verifier",
+      "functions": {
+        "TestPublicDomainGuard.test_all_27_books_pass_pre_1925_pd": "T0_VL_EXACT",
+        "TestPublicDomainGuard.test_in_copyright_estates_fail_closed": "T0_VL_EXACT",
+        "TestPublicDomainGuard.test_strip_and_harvest_disjoint_split": "T0_VL_EXACT",
+        "TestMultiPriorAndWalker.setUp": "T0_VL_EXACT",
+        "TestMultiPriorAndWalker.test_multiple_priors_exist_and_compose": "T0_VL_EXACT",
+        "TestMultiPriorAndWalker.test_int4_pack_unpack_and_tamper_rejection": "T0_VL_EXACT",
+        "TestMultiPriorAndWalker.test_slide_interpolation_and_monkey_graph": "T0_VL_EXACT",
+        "TestMultiPriorAndWalker.test_shannon_effective_rank": "T0_VL_EXACT",
+        "TestTlpqKneeAndEvidence.setUp": "T0_VL_EXACT",
+        "TestTlpqKneeAndEvidence.test_tlpq_knee_and_budget_selection": "T0_VL_EXACT",
+        "TestTlpqKneeAndEvidence.test_cli_subcommands_exit_zero": "T0_VL_EXACT",
+        "TestTlpqKneeAndEvidence.test_active_intervention_policy_and_sealed_addendum": "T0_VL_EXACT",
+        "TestTlpqKneeAndEvidence.test_repo_hygiene_and_pep257": "T0_VL_EXACT"
+      }
+    }
+  }
+}
